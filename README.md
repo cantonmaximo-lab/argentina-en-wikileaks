@@ -5,6 +5,7 @@ Los cables diplomáticos de Estados Unidos sobre la Argentina en Cablegate, 2000
 **Autor:** Máximo Cantón · contacto: elmaildemaxikiosco@gmail.com
 **Versión:** 9 de diciembre de 2026
 **Informe web:** `index.html` (publicado con GitHub Pages).
+**DOI (Zenodo):** [10.5281/zenodo.25020993](https://doi.org/10.5281/zenodo.25020993) (todas las versiones; la versión 1.0 es 10.5281/zenodo.25020994)
 
 Este repositorio es un **recurso descriptivo**: procesa, sistematiza y pone a disposición los cables de Cablegate que mencionan a la Argentina entre 2000 y 2010. No pone a prueba hipótesis ni permite conclusiones causales. Los cables registran lo que diplomáticos de EE.UU. y sus fuentes dijeron o creyeron en ese momento; no son hechos probados.
 
@@ -35,7 +36,7 @@ Cablegate (WikiLeaks, versión completa de agosto de 2011, 251.287 cables). Cada
 
 ## Cómo citar
 
-Cantón, M. (2026). *Argentina en Wikileaks: los cables de Cablegate sobre la Argentina, 2000-2010* (versión del 9 de diciembre de 2026).
+Cantón, M. (2026). *Argentina en Wikileaks: los cables de Cablegate sobre la Argentina, 2000-2010* (versión del 9 de diciembre de 2026). Zenodo. https://doi.org/10.5281/zenodo.25020993
 
 ## Licencia
 
