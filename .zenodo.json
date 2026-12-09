@@ -1,0 +1,11 @@
+{
+  "title": "Argentina en Wikileaks: los cables de Cablegate sobre la Argentina, 2000-2010",
+  "upload_type": "dataset",
+  "description": "Recurso descriptivo que procesa, sistematiza y pone a disposición los 9.463 cables diplomáticos de Estados Unidos publicados por WikiLeaks (Cablegate) que mencionan a la Argentina entre 2000 y 2010. Incluye el texto y los metadatos de cada cable, tablas derivadas (emisores, retratos, partidos, 19 casos temáticos, agendas), validaciones humanas, scripts en Python e informe web. No pone a prueba hipótesis ni permite conclusiones causales; los cables registran lo que diplomáticos de EE.UU. y sus fuentes dijeron o creyeron en su momento.",
+  "creators": [{"name": "Cantón, Máximo"}],
+  "language": "spa",
+  "keywords": ["WikiLeaks", "Cablegate", "Argentina", "cables diplomáticos", "Estados Unidos", "ciencias sociales computacionales", "procesamiento de lenguaje natural"],
+  "license": "cc-by-4.0",
+  "version": "1.0",
+  "related_identifiers": [{"identifier": "https://cantonmaximo-lab.github.io/argentina-en-wikileaks/", "relation": "isDocumentedBy", "resource_type": "publication-other"}]
+}
