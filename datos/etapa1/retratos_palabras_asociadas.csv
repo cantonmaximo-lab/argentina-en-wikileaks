@@ -1,0 +1,479 @@
+figura,palabra,frecuencia,z
+Cristina Fernández de Kirchner,speech,66,7.79
+Cristina Fernández de Kirchner,remark,49,7.59
+Cristina Fernández de Kirchner,lula,64,7.39
+Cristina Fernández de Kirchner,lady,154,6.99
+Cristina Fernández de Kirchner,bill,39,6.64
+Cristina Fernández de Kirchner,obama,37,6.51
+Cristina Fernández de Kirchner,husband,36,6.36
+Cristina Fernández de Kirchner,inauguration,28,6.26
+Cristina Fernández de Kirchner,address,42,6.24
+Cristina Fernández de Kirchner,medium,53,6.2
+Cristina Fernández de Kirchner,visit,105,5.57
+Cristina Fernández de Kirchner,farm,26,5.2
+Cristina Fernández de Kirchner,conference,38,5.13
+Cristina Fernández de Kirchner,react,19,5.0
+Cristina Fernández de Kirchner,september,42,4.98
+Eduardo Duhalde,rights,10,8.89
+Eduardo Duhalde,human,12,7.95
+Eduardo Duhalde,reutemann,7,6.68
+Eduardo Duhalde,opinion,5,5.57
+Eduardo Duhalde,south,5,4.91
+Eduardo Duhalde,case,8,4.63
+Eduardo Duhalde,serve,7,4.61
+Eduardo Duhalde,claim,7,4.01
+Eduardo Duhalde,non,4,3.82
+Eduardo Duhalde,force,5,3.53
+Eduardo Duhalde,difficult,4,3.47
+Eduardo Duhalde,general,6,3.29
+Eduardo Duhalde,response,4,3.09
+Eduardo Duhalde,presidency,5,3.09
+Eduardo Duhalde,kirchners,5,2.53
+Néstor Kirchner,administration,333,13.42
+Néstor Kirchner,chavez,208,12.18
+Néstor Kirchner,ally,95,9.32
+Néstor Kirchner,political,164,7.1
+Néstor Kirchner,fpv,60,7.02
+Néstor Kirchner,election,120,7.01
+Néstor Kirchner,victory,65,6.96
+Néstor Kirchner,cruz,43,6.34
+Néstor Kirchner,peronist,74,5.68
+Néstor Kirchner,defeat,36,5.59
+Néstor Kirchner,control,60,5.34
+Néstor Kirchner,circle,30,5.32
+Néstor Kirchner,rally,29,5.23
+Néstor Kirchner,reelection,28,5.1
+Néstor Kirchner,win,75,5.09
+Rafael Bielsa,haiti,5,6.19
+Rafael Bielsa,cuba,5,4.76
+Rafael Bielsa,thank,4,3.68
+Rafael Bielsa,issue,7,3.34
+Rafael Bielsa,security,4,3.22
+Rafael Bielsa,meet,5,1.71
+Rafael Bielsa,support,4,1.33
+Alberto Fernández,cabinet,78,24.37
+Alberto Fernández,chief,76,23.87
+Alberto Fernández,picolotti,4,5.69
+Alberto Fernández,rural,4,4.78
+Alberto Fernández,rosada,6,4.45
+Alberto Fernández,casa,6,4.33
+Alberto Fernández,representative,4,3.37
+Alberto Fernández,key,4,2.56
+Alberto Fernández,april,4,1.93
+Alberto Fernández,press,7,1.87
+Alberto Fernández,january,4,1.65
+Alberto Fernández,announce,4,0.9
+Alberto Fernández,support,5,0.88
+Alberto Fernández,report,4,0.79
+Aníbal Fernández,justice,74,23.33
+Aníbal Fernández,interior,36,16.1
+Aníbal Fernández,anibal,146,12.03
+Aníbal Fernández,security,22,11.22
+Aníbal Fernández,cabinet,33,10.45
+Aníbal Fernández,chief,30,9.47
+Aníbal Fernández,rights,8,7.3
+Aníbal Fernández,randazzo,4,5.31
+Aníbal Fernández,moi,4,5.17
+Aníbal Fernández,human,8,5.0
+Aníbal Fernández,june,10,4.62
+Aníbal Fernández,federal,7,4.56
+Aníbal Fernández,assistant,4,4.52
+Aníbal Fernández,meet,18,4.5
+Aníbal Fernández,incident,4,4.28
+Martín Redrado,bank,103,21.15
+Martín Redrado,bcra,144,19.52
+Martín Redrado,central,92,18.39
+Martín Redrado,financial,22,9.45
+Martín Redrado,monetary,25,8.86
+Martín Redrado,reserve,15,8.02
+Martín Redrado,market,19,7.74
+Martín Redrado,inflation,22,6.97
+Martín Redrado,argue,24,6.73
+Martín Redrado,growth,14,6.04
+Martín Redrado,fiscal,14,5.98
+Martín Redrado,swap,8,5.84
+Martín Redrado,currency,9,5.81
+Martín Redrado,rate,11,5.26
+Martín Redrado,independent,7,5.23
+Roberto Lavagna,presidential,21,7.31
+Roberto Lavagna,candidate,18,7.27
+Roberto Lavagna,candidacy,8,5.93
+Roberto Lavagna,economic,16,5.42
+Roberto Lavagna,capital,5,5.18
+Roberto Lavagna,ucr,6,4.4
+Roberto Lavagna,potential,4,3.6
+Roberto Lavagna,crisis,6,3.45
+Roberto Lavagna,finance,5,3.43
+Roberto Lavagna,fund,4,3.29
+Roberto Lavagna,opposition,8,3.22
+Roberto Lavagna,current,6,3.09
+Roberto Lavagna,power,5,3.02
+Roberto Lavagna,proposal,4,2.69
+Roberto Lavagna,election,8,2.65
+Julio De Vido,planning,160,22.83
+Julio De Vido,energy,23,8.72
+Julio De Vido,bolivia,23,8.22
+Julio De Vido,advocacy,8,6.31
+Julio De Vido,infrastructure,8,6.19
+Julio De Vido,gas,11,6.09
+Julio De Vido,transportation,7,5.91
+Julio De Vido,company,14,5.91
+Julio De Vido,investment,15,5.86
+Julio De Vido,apache,7,5.85
+Julio De Vido,offer,16,4.94
+Julio De Vido,natural,6,4.89
+Julio De Vido,powerful,7,4.86
+Julio De Vido,park,7,4.81
+Julio De Vido,recommend,6,4.8
+Carlos Menem,era,13,10.01
+Carlos Menem,administration,31,7.48
+Carlos Menem,galeano,6,6.27
+Carlos Menem,privatization,6,6.27
+Carlos Menem,investigation,7,6.04
+Carlos Menem,pardon,6,5.43
+Carlos Menem,corruption,6,5.39
+Carlos Menem,official,12,5.1
+Carlos Menem,interior,7,5.02
+Carlos Menem,judge,6,4.76
+Carlos Menem,opine,4,4.48
+Carlos Menem,associate,4,3.91
+Carlos Menem,majority,4,3.73
+Carlos Menem,bad,4,3.73
+Carlos Menem,prosecutor,5,3.67
+Domingo Cavallo,argue,4,2.88
+Jorge Taiana,mfa,23,8.19
+Jorge Taiana,bolivia,29,7.87
+Jorge Taiana,mexico,17,7.81
+Jorge Taiana,concern,33,7.09
+Jorge Taiana,inform,13,6.44
+Jorge Taiana,shannon,20,6.31
+Jorge Taiana,codel,15,6.24
+Jorge Taiana,release,14,6.04
+Jorge Taiana,discuss,30,5.74
+Jorge Taiana,correa,12,5.61
+Jorge Taiana,raise,22,5.48
+Jorge Taiana,express,25,5.48
+Jorge Taiana,thank,16,5.37
+Jorge Taiana,issue,36,5.29
+Jorge Taiana,april,23,5.2
+Fernando de la Rúa,rua,11,9.29
+Fernando de la Rúa,administration,4,1.54
+Felipe Solá,sola,59,12.97
+Felipe Solá,governor,23,9.12
+Felipe Solá,dissident,7,7.35
+Felipe Solá,deputy,12,7.17
+Felipe Solá,province,14,6.99
+Felipe Solá,peronist,10,5.78
+Felipe Solá,provincial,5,4.63
+Felipe Solá,national,8,4.59
+Felipe Solá,political,4,0.9
+Mauricio Macri,mayor,90,21.48
+Mauricio Macri,city,60,18.48
+Mauricio Macri,pro,29,11.26
+Mauricio Macri,center,18,8.38
+Mauricio Macri,right,18,7.97
+Mauricio Macri,kirchners,18,7.13
+Mauricio Macri,michetti,12,6.9
+Mauricio Macri,telerman,7,6.41
+Mauricio Macri,ibarra,7,6.29
+Mauricio Macri,party,20,6.05
+Mauricio Macri,race,8,5.37
+Mauricio Macri,republican,5,5.35
+Mauricio Macri,gabriela,5,5.19
+Mauricio Macri,elect,11,5.16
+Mauricio Macri,win,15,4.99
+Hermes Binner,santa,22,13.12
+Hermes Binner,socialist,23,12.45
+Hermes Binner,governor,21,8.66
+Hermes Binner,reutemann,4,4.8
+Hermes Binner,candidate,8,3.94
+Hermes Binner,serve,4,3.21
+Hermes Binner,presidential,7,2.82
+Hermes Binner,vote,4,2.67
+Hermes Binner,province,4,1.89
+Ricardo López Murphy,lopez,97,17.88
+Ricardo López Murphy,leave,14,8.23
+Ricardo López Murphy,recrear,14,8.04
+Ricardo López Murphy,sobisch,5,6.37
+Ricardo López Murphy,absence,5,5.9
+Ricardo López Murphy,pol,4,5.71
+Ricardo López Murphy,charge,7,5.69
+Ricardo López Murphy,vow,4,5.64
+Ricardo López Murphy,ari,4,4.82
+Ricardo López Murphy,run,9,4.7
+Ricardo López Murphy,fight,4,4.29
+Ricardo López Murphy,pro,7,3.92
+Ricardo López Murphy,party,9,3.84
+Ricardo López Murphy,right,6,3.75
+Ricardo López Murphy,alliance,4,3.7
+Elisa Carrió,coalition,25,13.95
+Elisa Carrió,civic,20,12.42
+Elisa Carrió,leader,32,11.99
+Elisa Carrió,center,18,10.31
+Elisa Carrió,leave,19,10.21
+Elisa Carrió,ari,13,9.72
+Elisa Carrió,presidential,23,7.86
+Elisa Carrió,runner,8,7.63
+Elisa Carrió,candidate,18,7.12
+Elisa Carrió,republic,5,6.01
+Elisa Carrió,second,7,5.37
+Elisa Carrió,affirmation,5,5.1
+Elisa Carrió,opposition,12,5.01
+Elisa Carrió,gutierrez,4,4.95
+Elisa Carrió,oas,4,4.09
+Roberto García Moritán,garcia,170,26.07
+Roberto García Moritán,deputy,37,14.92
+Roberto García Moritán,moritan,170,12.58
+Roberto García Moritán,vfm,9,6.72
+Roberto García Moritán,mfa,9,5.74
+Roberto García Moritán,haiti,6,5.6
+Roberto García Moritán,dfm,7,5.37
+Roberto García Moritán,assert,8,5.34
+Roberto García Moritán,july,9,4.23
+Roberto García Moritán,surprise,4,3.68
+Roberto García Moritán,vice,10,3.51
+Roberto García Moritán,friend,4,3.35
+Roberto García Moritán,dialogue,4,3.2
+Roberto García Moritán,speak,7,3.06
+Roberto García Moritán,build,4,2.9
+Julio Cobos,vice,56,19.45
+Julio Cobos,mendoza,17,9.53
+Julio Cobos,senate,14,8.34
+Julio Cobos,break,8,6.77
+Julio Cobos,radical,9,6.36
+Julio Cobos,kirchners,12,5.87
+Julio Cobos,vote,11,5.51
+Julio Cobos,popular,6,5.27
+Julio Cobos,governor,17,4.9
+Julio Cobos,ucr,7,4.69
+Julio Cobos,jaliff,4,4.67
+Julio Cobos,alliance,5,4.06
+Julio Cobos,province,11,4.02
+Julio Cobos,country,8,3.8
+Julio Cobos,cite,4,3.38
+Héctor Timerman,hector,43,16.13
+Héctor Timerman,washington,15,8.76
+Héctor Timerman,designate,8,7.88
+Héctor Timerman,department,5,6.3
+Héctor Timerman,fbi,4,5.44
+Héctor Timerman,york,5,4.92
+Héctor Timerman,relation,10,4.8
+Héctor Timerman,emphasize,5,3.69
+Héctor Timerman,bring,4,3.43
+Héctor Timerman,express,6,2.92
+Héctor Timerman,bilateral,5,2.88
+Héctor Timerman,senate,4,2.77
+Héctor Timerman,request,5,2.29
+Héctor Timerman,want,4,1.98
+Héctor Timerman,think,4,1.93
+Carlos Zannini,legal,7,7.38
+Carlos Zannini,technical,6,6.97
+Carlos Zannini,venezuela,9,5.15
+Carlos Zannini,democracy,4,4.77
+Carlos Zannini,acknowledge,5,3.59
+Carlos Zannini,relationship,5,3.51
+Carlos Zannini,open,4,3.27
+Carlos Zannini,help,4,3.01
+Carlos Zannini,economic,7,2.66
+Carlos Zannini,explain,4,2.65
+Carlos Zannini,indicate,4,2.52
+Carlos Zannini,recent,4,2.11
+Carlos Zannini,agree,4,1.85
+Daniel Scioli,governor,57,16.2
+Daniel Scioli,vice,38,13.87
+Daniel Scioli,province,23,8.44
+Daniel Scioli,balestrini,6,6.39
+Daniel Scioli,brother,6,5.9
+Daniel Scioli,provincial,8,5.51
+Daniel Scioli,gubernatorial,4,4.94
+Daniel Scioli,gutierrez,4,4.56
+Daniel Scioli,staff,6,3.78
+Daniel Scioli,delegation,5,3.66
+Daniel Scioli,event,5,3.58
+Daniel Scioli,opportunity,6,3.41
+Daniel Scioli,investment,6,3.07
+Daniel Scioli,develop,4,2.81
+Daniel Scioli,accompany,4,2.73
+Juan Carlos Romero,senate,5,5.07
+Nilda Garré,defense,45,16.89
+Nilda Garré,garre,213,11.49
+Nilda Garré,mod,33,11.04
+Nilda Garré,military,18,10.74
+Nilda Garré,forti,7,6.1
+Nilda Garré,raul,5,5.53
+Nilda Garré,mil,4,4.97
+Nilda Garré,review,7,4.92
+Nilda Garré,cooperation,7,4.63
+Nilda Garré,armed,4,4.5
+Nilda Garré,whinsec,4,4.5
+Nilda Garré,affairs,5,3.85
+Nilda Garré,invitation,5,3.7
+Nilda Garré,look,7,3.58
+Nilda Garré,chile,4,3.43
+Felisa Miceli,paulson,13,7.6
+Felisa Miceli,club,13,7.41
+Felisa Miceli,paris,13,7.35
+Felisa Miceli,finance,14,6.92
+Felisa Miceli,imf,12,6.18
+Felisa Miceli,treasury,8,6.14
+Felisa Miceli,explanation,6,5.47
+Felisa Miceli,economic,24,5.44
+Felisa Miceli,monsanto,8,5.22
+Felisa Miceli,bilat,5,5.13
+Felisa Miceli,arrear,5,5.1
+Felisa Miceli,payment,5,5.01
+Felisa Miceli,mac,4,4.77
+Felisa Miceli,respond,11,4.75
+Felisa Miceli,laughlin,4,4.69
+Luis D'Elía,piquetero,15,11.75
+Luis D'Elía,housing,5,6.64
+Luis D'Elía,activist,4,5.86
+Luis D'Elía,leader,12,5.81
+Luis D'Elía,group,6,4.78
+Luis D'Elía,lead,7,3.68
+Luis D'Elía,social,4,3.67
+Luis D'Elía,march,5,3.11
+Luis D'Elía,statement,4,3.02
+Luis D'Elía,public,5,2.04
+Luis D'Elía,official,4,1.86
+Luis D'Elía,press,4,1.22
+Guillermo Moreno,internal,51,19.15
+Guillermo Moreno,commerce,44,17.21
+Guillermo Moreno,price,23,12.6
+Guillermo Moreno,trade,23,11.89
+Guillermo Moreno,control,16,8.56
+Guillermo Moreno,indec,7,7.29
+Guillermo Moreno,czar,11,6.26
+Guillermo Moreno,inflation,8,4.58
+Guillermo Moreno,holdout,4,4.48
+Guillermo Moreno,domestic,6,4.44
+Guillermo Moreno,know,5,3.35
+Guillermo Moreno,interior,4,2.76
+Guillermo Moreno,carlos,4,2.71
+Guillermo Moreno,company,4,2.59
+Guillermo Moreno,private,4,2.43
+Alberto Nisman,amia,45,17.92
+Alberto Nisman,prosecutor,50,16.46
+Alberto Nisman,special,30,14.27
+Alberto Nisman,judge,17,10.48
+Alberto Nisman,interpol,9,8.04
+Alberto Nisman,legatt,10,7.04
+Alberto Nisman,investigation,9,6.86
+Alberto Nisman,iranian,6,6.16
+Alberto Nisman,martinez,5,5.97
+Alberto Nisman,indictment,5,5.9
+Alberto Nisman,action,9,5.81
+Alberto Nisman,canicoba,8,5.64
+Alberto Nisman,mfa,8,5.35
+Alberto Nisman,gonzalez,5,5.28
+Alberto Nisman,corral,6,5.23
+Hugo Moyano,cgt,23,9.32
+Hugo Moyano,general,15,9.07
+Hugo Moyano,labor,10,8.74
+Hugo Moyano,union,11,8.3
+Hugo Moyano,confederation,11,7.79
+Hugo Moyano,leader,15,6.81
+Hugo Moyano,wage,5,6.66
+Hugo Moyano,rival,4,5.07
+Hugo Moyano,powerful,4,4.74
+Hugo Moyano,supporter,5,4.46
+Hugo Moyano,kirchners,7,4.36
+Hugo Moyano,increase,7,4.25
+Hugo Moyano,head,5,3.73
+Hugo Moyano,ally,4,2.26
+Hugo Moyano,workers,5,1.85
+Ricardo Lorenzetti,court,22,12.4
+Ricardo Lorenzetti,justice,24,10.97
+Ricardo Lorenzetti,judicial,14,10.26
+Ricardo Lorenzetti,supreme,13,9.94
+Ricardo Lorenzetti,conference,13,7.93
+Ricardo Lorenzetti,justices,5,5.18
+Ricardo Lorenzetti,chief,14,4.88
+Ricardo Lorenzetti,discuss,10,4.5
+Ricardo Lorenzetti,washington,7,4.29
+Ricardo Lorenzetti,shannon,6,4.08
+Ricardo Lorenzetti,improve,5,3.81
+Ricardo Lorenzetti,juan,4,3.79
+Ricardo Lorenzetti,hop,5,3.69
+Ricardo Lorenzetti,bill,5,3.54
+Ricardo Lorenzetti,embassy,5,3.05
+Adolfo Rodríguez Saá,rodriguez,27,15.57
+Adolfo Rodríguez Saá,saa,27,11.27
+Adolfo Rodríguez Saá,san,10,9.69
+Adolfo Rodríguez Saá,alberto,8,8.65
+Adolfo Rodríguez Saá,governor,13,6.07
+Adolfo Rodríguez Saá,peronist,5,3.4
+Adolfo Rodríguez Saá,plan,4,2.4
+Adolfo Rodríguez Saá,candidate,4,2.16
+Sergio Massa,chief,58,17.58
+Sergio Massa,cabinet,56,17.1
+Sergio Massa,bruchou,4,5.35
+Sergio Massa,staff,7,4.68
+Sergio Massa,offer,7,3.09
+Sergio Massa,need,7,2.85
+Sergio Massa,look,5,2.8
+Sergio Massa,statement,5,2.61
+Sergio Massa,senior,4,2.6
+Sergio Massa,rosada,4,2.43
+Sergio Massa,announce,9,2.42
+Sergio Massa,open,4,2.33
+Sergio Massa,casa,4,2.33
+Sergio Massa,advisor,4,2.28
+Sergio Massa,address,4,2.03
+Martín Lousteau,incoming,8,7.43
+Martín Lousteau,resignation,9,7.29
+Martín Lousteau,moreno,8,6.63
+Martín Lousteau,finance,10,6.49
+Martín Lousteau,paris,8,6.01
+Martín Lousteau,manipulation,4,5.48
+Martín Lousteau,outstanding,4,5.42
+Martín Lousteau,club,7,5.38
+Martín Lousteau,april,10,4.94
+Martín Lousteau,resign,5,4.79
+Martín Lousteau,debt,7,4.77
+Martín Lousteau,detail,4,4.21
+Martín Lousteau,inflation,7,3.8
+Martín Lousteau,peirano,4,3.75
+Martín Lousteau,agricultural,5,3.55
+Graciela Ocaña,health,15,12.08
+Graciela Ocaña,ocana,49,5.97
+Graciela Ocaña,corruption,4,4.51
+Graciela Ocaña,request,4,2.55
+Gerardo Morales,radical,8,8.06
+Gerardo Morales,party,8,5.3
+Gerardo Morales,ucr,5,5.28
+Amado Boudou,treasury,5,5.28
+Amado Boudou,press,16,5.2
+Amado Boudou,bond,4,4.65
+Amado Boudou,market,6,4.44
+Amado Boudou,conference,7,4.35
+Amado Boudou,debt,6,4.31
+Amado Boudou,rumor,5,4.18
+Amado Boudou,fund,4,3.32
+Amado Boudou,want,6,3.15
+Amado Boudou,director,4,3.06
+Amado Boudou,imf,4,2.85
+Amado Boudou,report,9,2.82
+Amado Boudou,regard,4,2.8
+Amado Boudou,october,7,2.72
+Amado Boudou,include,6,2.49
+Margarita Stolbizer,alfonsin,6,8.05
+Margarita Stolbizer,ricardo,6,7.68
+Margarita Stolbizer,ucr,6,6.06
+Margarita Stolbizer,slate,5,5.6
+Margarita Stolbizer,civic,4,5.08
+Margarita Stolbizer,coalition,4,4.59
+Margarita Stolbizer,lead,5,3.39
+Margarita Stolbizer,candidate,4,2.56
+Margarita Stolbizer,leader,4,2.48
+Francisco de Narváez,narvaez,67,18.78
+Francisco de Narváez,ephedrine,5,6.24
+Francisco de Narváez,judge,7,6.2
+Francisco de Narváez,campaign,10,5.84
+Francisco de Narváez,trafficking,4,5.51
+Francisco de Narváez,voter,4,5.29
+Francisco de Narváez,link,4,4.83
+Francisco de Narváez,business,4,3.94
+Francisco de Narváez,use,6,3.82
+Francisco de Narváez,seek,4,2.68
+Francisco de Narváez,june,4,2.47
