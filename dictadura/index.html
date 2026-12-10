@@ -167,6 +167,18 @@
   .tlista .t-tit { font-size: 1.1rem; margin: var(--space-2xs) 0; }
   .tlista .frag { max-height: 26rem; overflow: auto; }
   .tlista .frag p { white-space: pre-wrap; margin: 0 0 var(--space-xs); }
+  #actas h2 { font-size: var(--text-xl); max-width: none; }
+  .aviso { border-left: var(--rule-bar) solid var(--color-accent); background: var(--color-sheet); padding: var(--space-xs) var(--space-sm); margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink); max-width: 90ch; }
+  .aviso b { font-weight: 600; }
+  .ley2 { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-xs); font-family: var(--font-display); font-size: var(--text-xs); }
+  .ley2 .sw { display: inline-block; width: 14px; height: 9px; margin-right: var(--space-2xs); vertical-align: 0; }
+  .ley2 .sw.l { height: 2px; vertical-align: 3px; }
+  .multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: var(--space-sm); margin-top: var(--space-sm); }
+  .multi .mini h4 { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600; margin: 0; }
+  .divs { padding-left: 1.2em; display: grid; gap: var(--space-sm); max-width: 90ch; margin-top: var(--space-sm); }
+  .divs li { font-size: var(--text-md); }
+  .divs .ej { font-family: var(--font-outlier); font-size: var(--text-xs); }
+  .res-gral { font-family: var(--font-display); font-size: var(--text-lg); margin-top: var(--space-lg); max-width: 60ch; }
   #thatcher .barra { display: flex; justify-content: space-between; gap: var(--space-sm); }
 </style>
 </head>
@@ -179,7 +191,7 @@
     <h2>Qué es esto</h2>
     <p>El Argentina Declassification Project reunió documentos de 16 agencias de EE.UU. sobre la Argentina entre 1975 y 1984, entregados entre 2016 y 2019. Este sitio ordena 4.898 de esos documentos. Muestra la mirada de esas agencias, con su vocabulario.</p>
   </div>
-  <nav class="secc" aria-label="Secciones"><a href="#" id="nav-b">Buscador</a><a href="#tiempo" id="nav-t">Línea de tiempo</a><a href="#retratos" id="nav-r">Retratos</a><a href="#thatcher" id="nav-x">Thatcher y Malvinas</a><a href="#metodo" id="nav-m">Método</a></nav>
+  <nav class="secc" aria-label="Secciones"><a href="#" id="nav-b">Buscador</a><a href="#tiempo" id="nav-t">Línea de tiempo</a><a href="#retratos" id="nav-r">Retratos</a><a href="#thatcher" id="nav-x">Thatcher y Malvinas</a><a href="#actas" id="nav-a">Actas de la Junta</a><a href="#metodo" id="nav-m">Método</a></nav>
 </div></header>
 
 <main class="container">
@@ -247,6 +259,38 @@
   <p class="barra"><span id="tcont" role="status"></span><a class="der" href="https://www.margaretthatcher.org/source/prem19/prem19-0632">Expediente original en la Thatcher Foundation</a></p>
   <ol class="tlista" id="tlista"></ol>
 </section>
+<section id="actas" hidden>
+  <h2>Actas de la Junta</h2>
+  <p class="aviso" role="note"><b>Cifras provisorias.</b> La clasificación por temas la hizo un programa con reglas de palabras clave. Todavía no se comparó con la codificación de una persona.</p>
+  <div class="r-intro">
+    <p>La Junta Militar dejó registro escrito de sus reuniones secretas. Son 280 actas, del 19 de julio de 1976 al 24 de noviembre de 1983, con sus anexos. Aparecieron el 31 de octubre de 2013 en el subsuelo del Edificio Cóndor, sede de la Fuerza Aérea, y el Ministerio de Defensa las publicó en seis tomos en 2014. Los facsímiles se pueden consultar en la <a href="https://www.argentina.gob.ar/defensa/archivos-abiertos/instituciones-de-archivo/archivo-del-ministerio-de-defensa/edificio-condor/documentos-digitalizados">página del Archivo del Ministerio de Defensa</a>.</p>
+    <p>Cada acta tiene un orden del día con varios puntos. Acá se contaron 974 puntos y cada uno se asignó a una de las ocho categorías que propuso Natalia García en su estudio de las actas (<a href="https://www.redalyc.org/articulo.oa?id=243369802003">Revista del CESLA, 28, 2021</a>), o a "sin clasificar".</p>
+    <p>La comparación pone esos puntos al lado de los documentos de EE.UU. de este sitio fechados en el mismo período, clasificados con las mismas categorías. Así se ve qué temas ocupaban a la Junta y cuáles a las agencias de EE.UU.</p>
+  </div>
+  <div class="panel">
+    <h3>Peso de cada tema en las dos fuentes</h3>
+    <p class="sub" id="a-sub1"></p>
+    <div class="ley2" aria-hidden="true"><span><span class="sw" style="background:var(--color-accent)"></span>Junta (puntos de las actas)</span><span><span class="sw" style="background:var(--ag-state)"></span>EE.UU. (documentos)</span></div>
+    <div class="viz" id="a-barras"><p class="cargando" role="status">Cargando…</p></div>
+  </div>
+  <div class="panel">
+    <h3>Por año, 1976-1983</h3>
+    <p class="sub" id="a-sub2"></p>
+    <div class="ley2" aria-hidden="true"><span><span class="sw l" style="background:var(--color-accent)"></span>Junta</span><span><span class="sw l" style="background:var(--ag-state)"></span>EE.UU.</span></div>
+    <div class="multi" id="a-multi"></div>
+  </div>
+  <details class="tabla"><summary>Ver los datos como tabla</summary><div id="a-tabla"></div></details>
+  <h3>Dónde se separan</h3>
+  <ol class="divs">
+    <li><b>Represión, junio de 1979.</b> Ese mes, 16 de los 20 documentos de EE.UU. con fecha confiable tratan sobre derechos humanos: cartas del Congreso sobre desaparecidos, el programa de la Cruz Roja para presos, la visita de la Comisión Interamericana. En las actas, 2 de 17 puntos. La diferencia se repite en casi todos los meses.<br><span class="ej">EE.UU.: "Inter-American Human Rights Commission schedules"</span></li>
+    <li><b>Beagle, febrero y diciembre de 1978.</b> En febrero la Junta trata el conflicto con Chile en seis puntos y EE.UU. no tiene documentos con el Beagle en el asunto. En diciembre se invierte: EE.UU. informa sobre hostilidades inminentes y el acta de ese mes no tiene ningún punto sobre el tema.<br><span class="ej">Junta, feb. 1978: "CANAL DE BEAGLE - PROYECTO DE ACTA ACUERDO Y ESTRATEGIA EN LO INMEDIATO"</span><br><span class="ej">EE.UU., dic. 1978: "Beagle Channel: Impending Military Hostilities"</span></li>
+    <li><b>Malvinas, abril y mayo de 1982.</b> Silencio en las dos fuentes. Las tres actas de esos meses no nombran las islas: hablan de la situación internacional y de los bienes de empresas británicas. En EE.UU., solo tres documentos mencionan las Falklands en el asunto.<br><span class="ej">Junta, abr. 1982: "SITUACION INTERNACIONAL"</span></li>
+    <li><b>Educación, 1976 y 1977.</b> La Junta dedica 15 puntos a la educación, sobre todo a designar rectores y decanos de universidades. EE.UU. tiene 3 documentos sobre educación en esos dos años.<br><span class="ej">Junta, ago. 1976: "DESIGNACION DE RECTORES"</span></li>
+    <li><b>Rutina institucional.</b> Leyes, actos protocolares y asuntos de las Fuerzas Armadas suman el 28% de los puntos de la Junta y el 2% de los documentos de EE.UU.<br><span class="ej">Junta, ene. 1982: "CARGOS ROTATIVOS A CUBRIR POR PERSONAL DE LAS FUERZAS ARMADAS"</span></li>
+  </ol>
+  <p class="res-gral">Las dos agendas no se mueven juntas: no hay una correlación clara entre ellas, ni por año ni por mes.</p>
+  <p class="r-meta">Detalle técnico en <a href="#metodo">Método</a>, apartado "Actas de la Junta".</p>
+</section>
 <section id="metodo" hidden>
   <h2>Método</h2>
   <h3>Fuente</h3>
@@ -277,10 +321,23 @@
     <li>Emisores con errores de lectura que quedaron como texto sin sentido.</li>
     <li>Seis fechas fuera de 1970-1990, tomadas de desclasificados.org.ar.</li>
   </ul>
+  <h3>Actas de la Junta</h3>
+  <p>Fuente: Ministerio de Defensa, <i>Actas de la Dictadura. Documentos de la Junta Militar encontrados en el Edificio Cóndor</i>, 6 tomos, 2014. Las páginas de las actas son imágenes; el texto se obtuvo con Tesseract (castellano, 300 dpi, segunda lectura a 400 dpi cuando la calidad era baja). Mediana de 92% de palabras de diccionario. El índice de cada tomo dio el número, la fecha y las páginas de las 280 actas. El orden del día se separó en 974 puntos por la numeración de cada acta; los anexos quedaron aparte y no se clasificaron.</p>
+  <p>Clasificación: reglas de palabras clave por categoría, sobre el título del punto y sus primeros 400 caracteres; para los documentos de EE.UU., sobre el asunto y los primeros 2.000 caracteres, con reglas equivalentes en inglés. Gana la categoría con más coincidencias. Las categorías son las de García (2021).</p>
+  <p>Documentos de EE.UU.: 2.975 documentos de este sitio, sin duplicados, fechados entre julio de 1976 y noviembre de 1983. Los gráficos usan los 1.569 con fecha confiable (tomada del cable o de desclasificados.org.ar).</p>
+  <p>Correlación: Spearman entre las proporciones de cada categoría en las dos fuentes, por año (8 años) y por mes (70 meses con al menos 5 casos en cada fuente), con p-valor por permutación. Por año ninguna da significativa (la más alta, Fuerzas Armadas: 0,67, p=0,08). Por mes solo leyes (0,26, p=0,015), un resultado esperable por azar entre nueve pruebas.</p>
+  <p>Límites:</p>
+  <ul>
+    <li>El Argentina Declassification Project reunió documentos sobre violaciones a los derechos humanos. Por eso la represión pesa 59% en los documentos de EE.UU.</li>
+    <li>Las unidades son distintas: un punto del orden del día frente a un documento entero.</li>
+    <li>La represión está probablemente subestimada en las actas: los títulos usan eufemismos ("Situación de…") y los anexos, donde están las listas, no se clasificaron. García la ubica primera en la agenda; acá queda sexta.</li>
+    <li>La clasificación todavía no se comparó con la codificación de una persona.</li>
+  </ul>
   <h3>Ética</h3>
   <p>No hay fichas, filtros ni listas de víctimas, detenidos, desaparecidos ni informantes. Las figuras tienen rol público en la época. Se descartan las citas al azar que nombran a una persona que no está en la lista de figuras cerca de palabras como detenido, desaparecido, secuestrado, torturado, preso o fuente. El texto completo de cada documento se publica tal como lo desclasificó la agencia.</p>
   <h3>Fuentes y licencias</h3>
   <p>Los documentos son obras del gobierno de EE.UU. y están en dominio público. Los originales se bajan de intel.gov. De la base de desclasificados.org.ar se usan solo la fecha, el tipo y el emisor, para completar vacíos, y la ficha de cada documento indica cuándo. Cita: Memoria Abierta, CELS, Abuelas de Plaza de Mayo (2019-2021). Base de relevamiento de documentos desclasificados de EE.UU. <a href="https://desclasificados.org.ar">desclasificados.org.ar</a>.</p>
+  <p>Actas: Ministerio de Defensa (2014). <i>Actas de la Dictadura. Documentos de la Junta Militar encontrados en el Edificio Cóndor</i>, 6 tomos. Buenos Aires. <a href="https://www.argentina.gob.ar/defensa/archivos-abiertos/instituciones-de-archivo/archivo-del-ministerio-de-defensa/edificio-condor/documentos-digitalizados">Documentos digitalizados</a>. Categorías: García, Natalia (2021). Las Actas de la Junta Militar: hallazgo, archivo y agenda secreta (Argentina, 1976-1983). <i>Revista del CESLA</i>, 28, 7-30. <a href="https://www.redalyc.org/articulo.oa?id=243369802003">Redalyc</a>.</p>
   <h3>Cómo se hizo</h3>
   <p>Todo el proceso es reproducible con los <a href="scripts/">scripts</a>: lectura del texto (<a href="scripts/procesar.py">procesar.py</a>), metadatos (<a href="scripts/metadatos.py">metadatos.py</a>), duplicados (<a href="scripts/duplicados.py">duplicados.py</a>), datos del sitio (<a href="scripts/construir.py">construir.py</a>), retratos (<a href="scripts/retratos.py">retratos.py</a> y <a href="scripts/figuras.csv">figuras.csv</a>) y auditoría (<a href="scripts/auditar.py">auditar.py</a>).</p>
 </section>
@@ -678,11 +735,11 @@ function aplicarBusqueda(qs) {
 
 function actual(sel, on) { const e = $(sel); if (on) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); }
 function mostrar(id) {
-  for (const s of ["buscador", "ficha", "tiempo", "retratos", "retrato", "thatcher", "metodo"]) $("#" + s).hidden = s !== id;
+  for (const s of ["buscador", "ficha", "tiempo", "retratos", "retrato", "thatcher", "actas", "metodo"]) $("#" + s).hidden = s !== id;
   $(".que").hidden = id !== "buscador";
   actual("#nav-t", id === "tiempo"); actual("#nav-b", id === "buscador");
   actual("#nav-r", id === "retratos" || id === "retrato");
-  actual("#nav-m", id === "metodo"); actual("#nav-x", id === "thatcher");
+  actual("#nav-m", id === "metodo"); actual("#nav-x", id === "thatcher"); actual("#nav-a", id === "actas");
   tip(null);
 }
 let ultimaBusq = null;
@@ -712,12 +769,69 @@ function thLista() {
     <details${ws.length ? " open" : ""}><summary>Texto leído (inglés, con errores de OCR)</summary><div class="frag" lang="en" tabindex="0" role="region" aria-label="Texto de ${esc(d.titulo)}">${d.texto.map((t, i) => `<p class="mono sm"><b>p. ${d.p0 + i}</b> ${mk(t)}</p>`).join("")}</div></details>
   </li>`).join("") || `<li class="vacio"><b>Ningún documento contiene esas palabras.</b> Probá en inglés o con menos palabras.</li>`;
 }
+
+/* ---- Actas de la Junta ---- */
+let AC = null;
+const pct = x => (Math.round(x * 1000) / 10).toLocaleString("es-AR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%";
+async function actas() {
+  if (!AC) {
+    try { const r = await fetch("datos/actas.json"); if (!r.ok) throw new Error(r.status); AC = await r.json(); }
+    catch (e) { $("#a-barras").innerHTML = `<p class="error">No se pudieron cargar los datos (${esc(e.message)}).</p>`; return; }
+    let tm; window.addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(() => { if (!$("#actas").hidden) acDibujar(); }, 200); });
+  }
+  acDibujar();
+}
+function acDibujar() {
+  const cs = AC.categorias, css = getComputedStyle(document.documentElement);
+  const cJ = "var(--color-accent)", cE = "var(--ag-state)";
+  $("#a-sub1").textContent = `Porcentaje de los ${AC.n.temas.toLocaleString("es-AR")} puntos de las ${AC.n.actas} actas y de los ${AC.n.docs_conf.toLocaleString("es-AR")} documentos de EE.UU. con fecha confiable, julio de 1976 a noviembre de 1983.`;
+  // gráfico 1: barras pareadas
+  const W = Math.max(300, $("#a-barras").clientWidth || 600), izq = Math.min(250, W * 0.42), der = 52, fila = 34, H = cs.length * fila + 22;
+  const x = d3.scaleLinear().domain([0, d3.max(cs, c => Math.max(AC.total[c.id].junta, AC.total[c.id].eeuu))]).nice().range([izq, W - der]);
+  const svg = d3.create("svg").attr("width", W).attr("height", H).attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-labelledby", "a-t1 a-d1");
+  svg.append("title").attr("id", "a-t1").text("Peso de cada tema en las actas de la Junta y en los documentos de EE.UU.");
+  svg.append("desc").attr("id", "a-d1").text(cs.map(c => `${c.nombre}: Junta ${pct(AC.total[c.id].junta)}, EE.UU. ${pct(AC.total[c.id].eeuu)}`).join(". "));
+  svg.append("g").attr("transform", `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - izq) / 90))).tickFormat(d => Math.round(d * 100) + "%")).call(g => g.select(".domain").remove());
+  const g = svg.selectAll("g.f").data(cs).join("g").attr("class", "f").attr("transform", (c, i) => `translate(0,${i * fila})`);
+  g.append("text").attr("x", izq - 8).attr("y", fila / 2 + 1).attr("text-anchor", "end").attr("dominant-baseline", "middle").style("fill", "var(--color-ink-2)")
+    .text(c => c.nombre.length > 34 && W < 520 ? c.nombre.split(" / ")[0] : c.nombre);
+  for (const [k, col, dy] of [["junta", cJ, 5], ["eeuu", cE, 18]]) {
+    g.append("rect").attr("x", izq).attr("y", dy).attr("height", 11).attr("width", c => Math.max(1, x(AC.total[c.id][k]) - izq)).style("fill", col);
+    g.append("text").attr("x", c => x(AC.total[c.id][k]) + 4).attr("y", dy + 6).attr("dominant-baseline", "middle").text(c => pct(AC.total[c.id][k]));
+  }
+  $("#a-barras").replaceChildren(svg.node());
+  // gráfico 2: un panel por categoría
+  const A = AC.anios;
+  $("#a-sub2").textContent = `Porcentaje de cada fuente en cada año. Cantidad de casos por año: Junta ${A.map((a, i) => `${a}: ${AC.n_anio.junta[i]}`).join(", ")}; EE.UU. ${A.map((a, i) => `${a}: ${AC.n_anio.eeuu[i]}`).join(", ")}. Cada panel tiene su propia escala.`;
+  const cont = $("#a-multi"); cont.replaceChildren();
+  const w2 = 280, h2 = 130, m = {l: 34, r: 8, t: 8, b: 20};
+  for (const c of cs) {
+    const d = AC.por_anio[c.id], div = document.createElement("div"); div.className = "mini";
+    div.innerHTML = `<h4>${esc(c.nombre)}</h4>`;
+    const xs = d3.scalePoint().domain(A).range([m.l, w2 - m.r]), ys = d3.scaleLinear().domain([0, d3.max([...d.junta, ...d.eeuu]) || 0.01]).nice().range([h2 - m.b, m.t]);
+    const s2 = d3.create("svg").attr("viewBox", `0 0 ${w2} ${h2}`).style("width", "100%").style("height", "auto").style("display", "block").attr("role", "img").attr("aria-label",
+      `${c.nombre}, por año. Junta: ${A.map((a, i) => a + " " + pct(d.junta[i])).join(", ")}. EE.UU.: ${A.map((a, i) => a + " " + pct(d.eeuu[i])).join(", ")}.`);
+    s2.append("g").attr("transform", `translate(0,${h2 - m.b})`).call(d3.axisBottom(xs).tickValues(A.filter((a, i) => i % 2 === 0)).tickFormat(a => a)).call(g => g.select(".domain").remove());
+    s2.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(ys).ticks(3).tickFormat(v => Math.round(v * 100) + "%")).call(g => g.select(".domain").remove());
+    for (const [k, col] of [["eeuu", cE], ["junta", cJ]]) {
+      s2.append("path").attr("d", d3.line().x((v, i) => xs(A[i])).y(v => ys(v))(d[k])).attr("fill", "none").style("stroke", col).attr("stroke-width", 2);
+      s2.append("g").selectAll("circle").data(d[k]).join("circle").attr("cx", (v, i) => xs(A[i])).attr("cy", v => ys(v)).attr("r", 2.5).style("fill", col);
+    }
+    div.append(s2.node()); cont.append(div);
+  }
+  // tabla alternativa
+  const th = `<tr><th>Categoría</th><th>Junta</th><th>EE.UU.</th>${A.map(a => `<th>${a} J</th><th>${a} EE.UU.</th>`).join("")}</tr>`;
+  const tr = cs.map(c => `<tr><td>${esc(c.nombre)}</td><td>${pct(AC.total[c.id].junta)}</td><td>${pct(AC.total[c.id].eeuu)}</td>${A.map((a, i) => `<td>${pct(AC.por_anio[c.id].junta[i])}</td><td>${pct(AC.por_anio[c.id].eeuu[i])}</td>`).join("")}</tr>`).join("");
+  const tn = `<tr><td>Casos</td><td>${AC.n.temas}</td><td>${AC.n.docs_conf}</td>${A.map((a, i) => `<td>${AC.n_anio.junta[i]}</td><td>${AC.n_anio.eeuu[i]}</td>`).join("")}</tr>`;
+  $("#a-tabla").innerHTML = `<div style="overflow-x:auto"><table><thead>${th}</thead><tbody>${tr}${tn}</tbody></table></div>`;
+}
 function ruta() {
   const h = location.hash, m = h.match(/^#doc\/([^/]+)(?:\/(\d+))?/);
   if (m) { mostrar("ficha"); ficha(decodeURIComponent(m[1]), m[2]); }
   else if (h === "#tiempo") { ultimaBusq = null; mostrar("tiempo"); tiempo(); }
   else if (h === "#metodo") { ultimaBusq = null; mostrar("metodo"); metodo(); window.scrollTo(0, 0); }
   else if (h === "#thatcher") { ultimaBusq = null; mostrar("thatcher"); thatcher(); }
+  else if (h === "#actas") { ultimaBusq = null; mostrar("actas"); actas(); window.scrollTo(0, 0); }
   else if (h === "#retratos") { ultimaBusq = null; mostrar("retratos"); retratos(); }
   else if (h.startsWith("#retrato/")) { ultimaBusq = null; mostrar("retrato"); retrato(decodeURIComponent(h.slice(9))); }
   else { mostrar("buscador");
