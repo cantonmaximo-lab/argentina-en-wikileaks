@@ -582,7 +582,7 @@ const PREC={venezuela:'Precisión de este filtro en una lectura humana: 6 de 10 
   b.addEventListener('click',()=>{const s=b.dataset.sec,v=V()[s];const u=location.origin+location.pathname+'#'+s+'/'+(v?v.get():'');history.replaceState(null,'','#'+s+'/'+(v?v.get():''));navigator.clipboard.writeText(u).then(()=>{b.textContent='Link copiado';setTimeout(()=>b.textContent='Copiar link a esta vista',2000)},()=>{b.textContent='No se pudo copiar'})})});
 
  const links=[...document.querySelectorAll('.navin a[data-s]')],prog=document.getElementById('prog'),tt=document.getElementById('totop');
- const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.setAttribute('aria-current',String(l.dataset.s===e.target.id)));const a=links.find(l=>l.dataset.s===e.target.id);a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}})},{rootMargin:'-45% 0px -50% 0px'});
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const a=links.find(l=>l.dataset.s===e.target.id);if(!a||a.getAttribute('aria-current')==='true')return;links.forEach(l=>l.setAttribute('aria-current',String(l===a)));const n=a.closest('.navin'),ar=a.getBoundingClientRect(),nr=n.getBoundingClientRect();if(ar.left<nr.left||ar.right>nr.right)n.scrollLeft+=ar.left-nr.left-(nr.width-ar.width)/2}})},{rootMargin:'-45% 0px -50% 0px'});
  document.querySelectorAll('section.band[id]').forEach(s=>io.observe(s));
  const onS=()=>{const H=document.documentElement.scrollHeight-innerHeight;prog.style.width=(H>0?scrollY/H*100:0)+'%';tt.classList.toggle('on',scrollY>900)};
  addEventListener('scroll',onS,{passive:true});onS();
