@@ -37,7 +37,7 @@
   .error { color: var(--color-accent-2); }
   label, .lbl { font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); }
   input[type=search], input[type=number], select { background: var(--color-sheet); border: var(--rule-hair) solid var(--color-muted); border-radius: 0; padding: var(--space-xs) var(--space-xs); color: var(--color-ink); min-height: 36px; }
-  #q { width: 100%; font-size: var(--text-lg); padding: var(--space-xs) var(--space-sm); font-family: var(--font-body); }
+  #q, #tq { width: 100%; font-size: var(--text-lg); padding: var(--space-xs) var(--space-sm); font-family: var(--font-body); }
   .ayuda { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); max-width: 90ch; }
   .filtros { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-sm) var(--space-md); margin-top: var(--space-md); }
   .filtros > div { display: flex; flex-direction: column; gap: var(--space-3xs); }
@@ -161,6 +161,13 @@
   table.cifras td.num { font-family: var(--font-outlier); text-align: right; }
   footer.pie { border-top: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-lg) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
   .qlab { display: block; font: 500 var(--text-sm) var(--sans); color: var(--color-ink-2); margin-bottom: var(--space-2xs); }
+  .tlista { list-style: none; padding: 0; margin: var(--space-md) 0 0; }
+  .tlista > li { border-top: var(--rule-hair) solid var(--color-rule-2); padding: var(--space-sm) 0; }
+  .tlista a { display: inline-block; padding: var(--space-2xs) 0; min-height: 24px; }
+  .tlista .t-tit { font-size: 1.1rem; margin: var(--space-2xs) 0; }
+  .tlista .frag { max-height: 26rem; overflow: auto; }
+  .tlista .frag p { white-space: pre-wrap; margin: 0 0 var(--space-xs); }
+  #thatcher .barra { display: flex; justify-content: space-between; gap: var(--space-sm); }
 </style>
 </head>
 <body>
@@ -172,7 +179,7 @@
     <h2>Qué es esto</h2>
     <p>El Argentina Declassification Project reunió documentos de 16 agencias de EE.UU. sobre la Argentina entre 1975 y 1984, entregados entre 2016 y 2019. Este sitio ordena 4.898 de esos documentos. Muestra la mirada de esas agencias, con su vocabulario.</p>
   </div>
-  <nav class="secc" aria-label="Secciones"><a href="#" id="nav-b">Buscador</a><a href="#tiempo" id="nav-t">Línea de tiempo</a><a href="#retratos" id="nav-r">Retratos</a><a href="#metodo" id="nav-m">Método</a></nav>
+  <nav class="secc" aria-label="Secciones"><a href="#" id="nav-b">Buscador</a><a href="#tiempo" id="nav-t">Línea de tiempo</a><a href="#retratos" id="nav-r">Retratos</a><a href="#thatcher" id="nav-x">Thatcher y Malvinas</a><a href="#metodo" id="nav-m">Método</a></nav>
 </div></header>
 
 <main class="container">
@@ -229,6 +236,17 @@
   <div class="pocos" id="r-pocos"></div>
 </section>
 <section id="retrato" hidden></section>
+<section id="thatcher" hidden>
+  <h2>Thatcher y Malvinas</h2>
+  <div class="r-intro">
+    <p>Expediente PREM 19/632 de la oficina de la primera ministra británica Margaret Thatcher, del 28 de mayo al 1 de junio de 1982: la batalla de Goose Green y las gestiones en la ONU, la OEA, Washington, Lima y Europa. Son 162 páginas con telegramas del Foreign Office y sus embajadas, partes de situación, comunicados y cartas. El original está en The National Archives (Kew) y lo publicó la <a href="https://www.margaretthatcher.org/source/prem19/prem19-0632">Margaret Thatcher Foundation</a>.</p>
+    <p>El expediente va de lo más reciente a lo más antiguo, como en el archivo. Los títulos y resúmenes en castellano son de este sitio. El texto en inglés se obtuvo por OCR y tiene errores, sobre todo en los telegramas impresos con poca tinta. Dos documentos siguen retenidos por el gobierno británico.</p>
+  </div>
+  <label for="tq" class="qlab">Buscar en el expediente</label>
+  <input id="tq" type="search" placeholder="Ej.: Haig, Goose Green, Belaúnde, Astiz" autocomplete="off">
+  <p class="barra"><span id="tcont" role="status"></span><a class="der" href="https://www.margaretthatcher.org/source/prem19/prem19-0632">Expediente original en la Thatcher Foundation</a></p>
+  <ol class="tlista" id="tlista"></ol>
+</section>
 <section id="metodo" hidden>
   <h2>Método</h2>
   <h3>Fuente</h3>
@@ -660,19 +678,46 @@ function aplicarBusqueda(qs) {
 
 function actual(sel, on) { const e = $(sel); if (on) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); }
 function mostrar(id) {
-  for (const s of ["buscador", "ficha", "tiempo", "retratos", "retrato", "metodo"]) $("#" + s).hidden = s !== id;
+  for (const s of ["buscador", "ficha", "tiempo", "retratos", "retrato", "thatcher", "metodo"]) $("#" + s).hidden = s !== id;
   $(".que").hidden = id !== "buscador";
   actual("#nav-t", id === "tiempo"); actual("#nav-b", id === "buscador");
   actual("#nav-r", id === "retratos" || id === "retrato");
-  actual("#nav-m", id === "metodo");
+  actual("#nav-m", id === "metodo"); actual("#nav-x", id === "thatcher");
   tip(null);
 }
 let ultimaBusq = null;
+let TH = null;
+const sinTilde = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+async function thatcher() {
+  if (!TH) {
+    $("#tcont").textContent = "Cargando expediente…";
+    try { TH = await gz("datos/thatcher.json.gz"); }
+    catch (e) { $("#tcont").innerHTML = `<span class="error">No se pudo cargar el expediente (${esc(e.message)}).</span>`; return; }
+    TH.docs.forEach(d => d.idx = sinTilde([d.titulo, d.resumen, d.de, d.a, d.tipo, d.texto.join(" ")].join(" ")));
+    let tm; $("#tq").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(thLista, 200); });
+  }
+  thLista();
+}
+function thLista() {
+  const q = $("#tq").value.trim(), ws = sinTilde(q).split(/\s+/).filter(Boolean);
+  const docs = TH.docs.filter(d => ws.every(w => d.idx.includes(w)));
+  const mk = t => { let h = esc(t); for (const w of q.split(/\s+/).filter(x => x.length > 2)) h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); return h; };
+  const fecha = f => { const [y, m, d] = f.split("-"); return d ? `${+d}/${+m}/${y}` : `${+m}/${y}`; };
+  $("#tcont").textContent = ws.length ? `${docs.length} de ${TH.docs.length} documentos` : `${TH.docs.length} documentos`;
+  $("#tlista").innerHTML = docs.map(d => `<li>
+    <div class="r-meta">${esc(fecha(d.fecha))} · ${esc(d.tipo)}${d.de ? " · " + esc(d.de) : ""}${d.a ? " → " + esc(d.a) : ""}</div>
+    <h3 class="t-tit">${esc(d.titulo)}</h3>
+    <p>${esc(d.resumen)}</p>
+    <p class="r-meta">${d.p0 === d.p1 ? "Página " + d.p0 : "Páginas " + d.p0 + " a " + d.p1} del expediente</p>
+    <details${ws.length ? " open" : ""}><summary>Texto leído (inglés, con errores de OCR)</summary><div class="frag" lang="en" tabindex="0" role="region" aria-label="Texto de ${esc(d.titulo)}">${d.texto.map((t, i) => `<p class="mono sm"><b>p. ${d.p0 + i}</b> ${mk(t)}</p>`).join("")}</div></details>
+  </li>`).join("") || `<li class="vacio"><b>Ningún documento contiene esas palabras.</b> Probá en inglés o con menos palabras.</li>`;
+}
 function ruta() {
   const h = location.hash, m = h.match(/^#doc\/([^/]+)(?:\/(\d+))?/);
   if (m) { mostrar("ficha"); ficha(decodeURIComponent(m[1]), m[2]); }
   else if (h === "#tiempo") { ultimaBusq = null; mostrar("tiempo"); tiempo(); }
   else if (h === "#metodo") { ultimaBusq = null; mostrar("metodo"); metodo(); window.scrollTo(0, 0); }
+  else if (h === "#thatcher") { ultimaBusq = null; mostrar("thatcher"); thatcher(); }
   else if (h === "#retratos") { ultimaBusq = null; mostrar("retratos"); retratos(); }
   else if (h.startsWith("#retrato/")) { ultimaBusq = null; mostrar("retrato"); retrato(decodeURIComponent(h.slice(9))); }
   else { mostrar("buscador");
