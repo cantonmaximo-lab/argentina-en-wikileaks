@@ -6,6 +6,6 @@
   "language": "spa",
   "keywords": ["WikiLeaks", "Cablegate", "Argentina", "cables diplomáticos", "Estados Unidos", "ciencias sociales computacionales", "procesamiento de lenguaje natural"],
   "license": "cc-by-4.0",
-  "version": "1.1",
+  "version": "1.2",
   "related_identifiers": [{"identifier": "https://cantonmaximo-lab.github.io/argentina-en-wikileaks/", "relation": "isDocumentedBy", "resource_type": "publication-other"}]
 }

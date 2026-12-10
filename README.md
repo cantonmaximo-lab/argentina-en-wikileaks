@@ -3,7 +3,7 @@
 Los cables diplomáticos de Estados Unidos sobre la Argentina en Cablegate, 2000-2010: cuántos son, quién los escribe y de qué hablan.
 
 **Autor:** Máximo Cantón · contacto: elmaildemaxikiosco@gmail.com
-**Versión:** 1.1, 10 de diciembre de 2026
+**Versión:** 1.2, 10 de diciembre de 2026
 **Informe web:** `index.html` (publicado con GitHub Pages).
 **DOI (Zenodo):** [10.5281/zenodo.25020993](https://doi.org/10.5281/zenodo.25020993) (todas las versiones; la versión 1.0 es 10.5281/zenodo.25020994)
 
@@ -36,10 +36,11 @@ Cablegate (WikiLeaks, versión completa de agosto de 2011, 251.287 cables). Cada
 
 ## Cómo citar
 
-Cantón, M. (2026). *Argentina en Wikileaks: los cables de Cablegate sobre la Argentina, 2000-2010* (versión 1.1). Zenodo. https://doi.org/10.5281/zenodo.25020993
+Cantón, M. (2026). *Argentina en Wikileaks: los cables de Cablegate sobre la Argentina, 2000-2010* (versión 1.2). Zenodo. https://doi.org/10.5281/zenodo.25020993
 
 ## Cambios
 
+- 1.2 (10/12/2026): la postura de comentario y hechos (120 oraciones) la codificó también un lector humano a ciegas (acuerdo 71%, kappa 0,45; 43% contra 20%, p = 0,01); precisión humana de los 13 casos originales: 41% tratan el tema, 79% al menos en parte (39 cables). Archivos en validacion/.
 - 1.1 (10/12/2026): agendas embajada-prensa comparadas por oración (antes por párrafo); se quitó el voto de Cobos de las series interrumpidas (quedan 7 hechos); márgenes de error explicados en lenguaje simple.
 - 1.0 (9/12/2026): primera versión.
 
