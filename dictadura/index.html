@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Dictadura (beta): documentos desclasificados de EE.UU. sobre la Argentina, 1975-1984</title>
+<meta name="description" content="Buscador, línea de tiempo y retratos de los 4.898 documentos del Argentina Declassification Project. Versión preliminar.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<style>
+/* Hallmark · shape: app screen · genre: editorial · theme: Almanac (by request, shared with the Cablegate page) · redesign: polish · scope: app
+ * signature: the monthly timeline of documents by agency, on the sheet · imagery: none · motion: state only · contrast: AA checked on paper and sheet */
+/* Hallmark · pre-emit critique: labels untracked in the body face, mono kept for figures and OCR text, meta joined by commas, agency colours as tokens; weakest: the search results list stays dense by design */
+/* Hallmark · answered F4 · the filled .seg button[aria-pressed=true] is the selected half of a two-way toggle, a state rather than a second primary action */
+  :root {
+    --ag-state: oklch(52% 0.150 252); --ag-archives: oklch(60% 0.160 48); --ag-cia: oklch(56% 0.110 175); --ag-dia: oklch(64% 0.130 85);
+    --ag-osd: oklch(74% 0.120 350); --ag-fbi: oklch(32% 0.030 250); --ag-otras: oklch(42% 0.170 285); --ag-doj: oklch(54% 0.190 25);
+  }
+  body { font-size: var(--text-md); background: var(--color-paper); color: var(--color-ink-2); }
+  .beta { background: var(--color-ink); color: var(--color-accent-ink); font-family: var(--font-display); font-size: var(--text-sm); padding-block: var(--space-xs); }
+  .beta p { max-width: 75ch; }
+  .beta b { font-weight: 600; }
+  header.top { border-bottom: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-md) var(--space-sm); }
+  .migas { font-family: var(--font-display); font-size: var(--text-sm); }
+  .migas a { display: inline-block; padding-block: var(--space-xs); min-height: 44px; text-decoration-color: var(--color-accent); }
+  header.top h1 { font-size: var(--text-3xl); line-height: 1.05; max-width: 24ch; margin-top: var(--space-2xs); }
+  header.top h1 a { text-decoration: none; }
+  .que { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); margin-top: var(--space-md); max-width: 75ch; }
+  @media (max-width: 40rem) { header.top h1 { font-size: var(--text-2xl); } }
+  .que h2 { font-size: var(--text-md); max-width: none; }
+  .que p { font-size: var(--text-md); color: var(--color-ink-2); }
+  main { padding-block: var(--space-lg) var(--space-3xl); }
+  .mono { font-family: var(--font-outlier); font-size: var(--text-xs); }
+  .cargando, .vacio, .error { font-size: var(--text-sm); color: var(--color-muted); padding-block: var(--space-md); }
+  .vacio b, .error b { color: var(--color-ink); font-weight: 500; }
+  .error { color: var(--color-accent-2); }
+  label, .lbl { font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); }
+  input[type=search], input[type=number], select { background: var(--color-sheet); border: var(--rule-hair) solid var(--color-muted); border-radius: 0; padding: var(--space-xs) var(--space-xs); color: var(--color-ink); min-height: 36px; }
+  #q { width: 100%; font-size: var(--text-lg); padding: var(--space-xs) var(--space-sm); font-family: var(--font-body); }
+  .ayuda { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); max-width: 90ch; }
+  .filtros { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-sm) var(--space-md); margin-top: var(--space-md); }
+  .filtros > div { display: flex; flex-direction: column; gap: var(--space-3xs); }
+  .anios { display: flex; gap: var(--space-2xs); } .anios input { width: 50%; }
+  .terminos { margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); }
+  .terminos label { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-ink); font-weight: 400; }
+  .barra { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-md); margin-top: var(--space-lg); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule-2); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  #contador { font-family: var(--font-display); font-weight: 600; }
+  #estado { color: var(--color-muted); font-size: var(--text-sm); }
+  .barra .der { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: baseline; }
+  @media (max-width: 40rem) { .barra .der { margin-left: 0; } }
+  button { background: var(--color-ink); color: var(--color-accent-ink); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-sm); min-height: 36px; cursor: pointer; font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); white-space: nowrap; }
+  button:hover { background: var(--color-ink-2); }
+  button:active, a.boton:active { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.sec:hover { background: var(--color-paper-2); }
+  button.sec { background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); }
+  ol#res { list-style: none; padding: 0; margin: 0; }
+  ol#res li { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .r-tit { font-family: var(--font-display); font-weight: 600; font-size: var(--text-md); text-decoration: none; }
+  .r-tit:hover { text-decoration: underline; }
+  .r-meta { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-3xs); }
+  .frag { font-size: var(--text-sm); margin-top: var(--space-2xs); color: var(--color-ink-2); white-space: pre-line; max-width: 100ch; }
+  mark { background: color-mix(in oklab, var(--color-accent) 25%, transparent); color: inherit; padding: 0 1px; }
+  .tag { display: inline-block; border: var(--rule-hair) solid var(--color-rule-2); padding: 0 var(--space-2xs); margin-left: var(--space-xs); font-size: var(--text-xs); }
+  .tag.ret { border-color: var(--color-accent); color: var(--color-accent-2); }
+  #mas { margin-top: var(--space-md); }
+  /* ficha */
+  .volver { font-family: var(--font-display); font-size: var(--text-sm); }
+  #ficha h2 { font-size: var(--text-xl); max-width: 60ch; margin-top: var(--space-sm); }
+  table.meta { border-collapse: collapse; margin-top: var(--space-md); width: 100%; max-width: 1000px; font-size: var(--text-sm); }
+  table.meta th, table.meta td { text-align: left; vertical-align: top; padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  table.meta th { width: 170px; font-family: var(--font-display); font-weight: 500; color: var(--color-muted); }
+  table.meta td.f { width: 190px; font-size: var(--text-xs); color: var(--color-muted); }
+  @media (max-width: 40rem) { table.meta, table.meta tbody, table.meta tr, table.meta th, table.meta td { display: block; width: auto; } table.meta tr { border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-2xs); } table.meta th, table.meta td { border: 0; padding: 0; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-xl); margin-top: var(--space-xl); }
+  @media (max-width: 60rem) { .cols { grid-template-columns: 1fr; } }
+  .pag { background: var(--color-sheet); padding: var(--space-md); margin-bottom: var(--space-md); border-left: var(--rule-bar) solid var(--color-rule-2); }
+  .pag.baja { border-left-color: var(--color-muted); } .pag.ret { border-left-color: var(--color-accent); }
+  .pag h3 { font-size: var(--text-sm); font-weight: 600; } .pag .nota { font-size: var(--text-xs); color: var(--color-accent-2); margin-top: var(--space-3xs); }
+  .pag pre { white-space: pre-wrap; word-break: break-word; font-family: var(--font-outlier); font-size: 12.5px; line-height: 1.5; margin: var(--space-xs) 0 0; }
+  aside h3 { font-size: var(--text-sm); margin-bottom: var(--space-xs); }
+  aside ul { padding: 0; list-style: none; margin: 0 0 var(--space-lg); font-size: var(--text-sm); }
+  aside li { padding-block: var(--space-2xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  aside li small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
+  /* navegación y color por agencia */
+  nav.secc { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin-top: var(--space-md); font-family: var(--font-display); font-size: var(--text-sm); font-weight: 500; }
+  nav.secc a { text-decoration: none; padding-block: var(--space-xs) var(--space-2xs); border-bottom: var(--rule-bar) solid transparent; min-height: 44px; display: inline-flex; align-items: flex-end; }
+  nav.secc a:hover { border-bottom-color: var(--color-rule-2); }
+  nav.secc a[aria-current] { border-bottom-color: var(--color-accent); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: var(--space-xs); vertical-align: 1px; }
+  .chip { font-size: var(--text-sm); font-family: var(--font-body); font-weight: 400; border: var(--rule-hair) solid var(--color-accent); padding: 1px var(--space-xs); }
+  .chip button { background: none; border: 0; color: var(--color-accent-2); padding: 0 0 0 var(--space-xs); min-height: 0; font-size: var(--text-sm); }
+  /* línea de tiempo */
+  #tiempo h2 { font-size: var(--text-xl); max-width: none; }
+  .t-ctrl { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); align-items: end; margin-top: var(--space-md); }
+  .t-ctrl > div { display: flex; flex-direction: column; gap: var(--space-3xs); }
+  .seg { display: inline-flex; } .seg button { background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); }
+  .seg button[aria-pressed=true] { background: var(--color-ink); color: var(--color-accent-ink); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-md); font-family: var(--font-display); font-size: var(--text-xs); }
+  .panel { background: var(--color-sheet); padding: var(--space-md) var(--space-md) var(--space-xs); margin-top: var(--space-sm); }
+  .panel h3 { font-size: var(--text-md); font-weight: 600; max-width: none; }
+  .panel .sub { font-size: var(--text-sm); color: var(--color-muted); }
+  .viz { overflow-x: auto; }
+  .viz text { font-family: var(--font-display); font-size: 11px; fill: var(--color-muted); }
+  .viz .hito text { fill: var(--color-ink-2); font-size: 10.5px; } text.hito { fill: var(--color-ink-2); font-size: 10.5px; }
+  .viz .domain { stroke: var(--color-rule-2); } .viz .tick line { stroke: var(--color-rule); }
+  .viz .col:hover { fill: color-mix(in oklab, var(--color-ink) 8%, transparent); }
+  #tip { position: fixed; pointer-events: none; z-index: var(--z-tooltip); background: var(--color-ink); color: var(--color-accent-ink); padding: var(--space-xs) var(--space-xs); font-family: var(--font-display); font-size: var(--text-xs); line-height: 1.4; max-width: 260px; }
+  #tip .dot { width: 7px; height: 7px; margin-right: var(--space-2xs); }
+  .notas { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); display: grid; gap: var(--space-xs); max-width: 90ch; }
+  details.tabla { margin-top: var(--space-md); font-size: var(--text-xs); }
+  details.tabla summary { cursor: pointer; font-family: var(--font-display); font-weight: 500; }
+  details.tabla table { border-collapse: collapse; margin-top: var(--space-xs); font-family: var(--font-outlier); }
+  details.tabla th, details.tabla td { padding: var(--space-3xs) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: right; }
+  details.tabla th:first-child, details.tabla td:first-child { text-align: left; }
+  /* retratos */
+  #retratos h2, #retrato h2 { font-size: var(--text-xl); max-width: none; }
+  .r-intro { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 90ch; margin-top: var(--space-xs); display: grid; gap: var(--space-2xs); }
+  .perfil { margin-top: var(--space-xl); }
+  .perfil > h3 { font-size: var(--text-md); border-bottom: var(--rule-hair) solid var(--color-rule-2); padding-bottom: var(--space-2xs); max-width: none; }
+  .perfil > h3 small { font-weight: 400; color: var(--color-muted); font-size: var(--text-xs); margin-left: var(--space-xs); }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-sm); margin-top: var(--space-sm); }
+  a.tarjeta { display: block; background: var(--color-sheet); padding: var(--space-sm); text-decoration: none; border-top: var(--rule-bar) solid transparent; }
+  a.tarjeta:hover, a.tarjeta:focus-visible { border-top-color: var(--color-accent); }
+  .tarjeta .nom { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); line-height: 1.25; }
+  .tarjeta .n { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-3xs); }
+  .tarjeta svg { margin-top: var(--space-xs); }
+  .tarjeta .agr { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-3xs); }
+  .pocos { margin-top: var(--space-xl); font-size: var(--text-sm); }
+  .pocos ul { columns: 3 240px; padding: 0; list-style: none; margin: var(--space-xs) 0 0; }
+  .pocos li { padding: var(--space-3xs) 0; break-inside: avoid; } .pocos li small { color: var(--color-muted); font-size: var(--text-xs); }
+  .rt-meta { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+  .rt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-sm); margin-top: var(--space-md); }
+  .rt-grid .panel { margin-top: 0; padding-bottom: var(--space-md); }
+  .rt-grid ul, .lex ol { padding: 0; margin: var(--space-xs) 0 0; list-style: none; font-size: var(--text-sm); }
+  .rt-grid li { padding: var(--space-2xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); display: flex; justify-content: space-between; gap: var(--space-xs); }
+  .rt-grid li span.v { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); }
+  .barh { height: 8px; background: var(--color-paper-2); margin-top: var(--space-3xs); } .barh i { display: block; height: 100%; }
+  .lex li { padding: var(--space-2xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+  .lex summary { cursor: pointer; display: flex; gap: var(--space-xs); align-items: baseline; }
+  .lex summary b { font-family: var(--font-display); font-weight: 600; min-width: 9ch; }
+  .lex summary span { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); }
+  .lex .ej { font-family: var(--font-outlier); font-size: 12px; color: var(--color-ink-2); margin: var(--space-2xs) 0 var(--space-3xs); }
+  .aviso-lex { font-size: var(--text-sm); color: var(--color-ink-2); margin-top: var(--space-2xs); max-width: 80ch; }
+  .citas blockquote { margin: var(--space-sm) 0 0; padding: var(--space-xs) var(--space-sm); background: var(--color-sheet); border-left: var(--rule-bar) solid var(--color-rule-2); font-family: var(--font-outlier); font-size: 12.5px; line-height: 1.5; }
+  .citas cite { display: block; font-style: normal; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+  .rt-acc { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); align-items: center; }
+  a.boton { background: var(--color-accent); color: var(--color-accent-ink); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); text-decoration: none; }
+  a.boton:hover { background: var(--color-accent-2); }
+  .volver { display: inline-block; min-height: 44px; padding-block: var(--space-xs); }
+  /* método */
+  #metodo h2 { font-size: var(--text-xl); max-width: none; }
+  #metodo h3 { font-size: var(--text-lg); margin-top: var(--space-xl); padding-bottom: var(--space-2xs); border-bottom: var(--rule-bar) solid var(--color-rule-2); max-width: 75ch; }
+  #metodo p, #metodo li { max-width: 75ch; }
+  #metodo p { margin-top: var(--space-sm); }
+  #metodo ul { padding-left: 1.2em; margin: var(--space-sm) 0 0; display: grid; gap: var(--space-2xs); }
+  table.cifras { border-collapse: collapse; margin-top: var(--space-sm); font-size: var(--text-sm); background: var(--color-sheet); }
+  table.cifras th, table.cifras td { padding: var(--space-2xs) var(--space-sm); text-align: left; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  table.cifras thead th { font-weight: 500; color: var(--color-muted); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+  table.cifras td.num { font-family: var(--font-outlier); text-align: right; }
+  footer.pie { border-top: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-lg) var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+  .qlab { display: block; font: 500 var(--text-sm) var(--sans); color: var(--color-ink-2); margin-bottom: var(--space-2xs); }
+</style>
+</head>
+<body>
+<div class="beta" role="note"><div class="container"><p><b>Beta.</b> Versión preliminar. Los datos se extrajeron de forma automática de unas 74.000 páginas escaneadas y pueden tener errores. La validación es parcial.</p></div></div>
+<header class="top"><div class="container">
+  <p class="migas"><a href="../">Argentina en Wikileaks: Cablegate</a></p>
+  <h1>Documentos desclasificados sobre la dictadura</h1>
+  <div class="que">
+    <h2>Qué es esto</h2>
+    <p>El Argentina Declassification Project reunió documentos de 16 agencias de EE.UU. sobre la Argentina entre 1975 y 1984, entregados entre 2016 y 2019. Este sitio ordena 4.898 de esos documentos. Muestra la mirada de esas agencias, con su vocabulario.</p>
+  </div>
+  <nav class="secc" aria-label="Secciones"><a href="#" id="nav-b">Buscador</a><a href="#tiempo" id="nav-t">Línea de tiempo</a><a href="#retratos" id="nav-r">Retratos</a><a href="#metodo" id="nav-m">Método</a></nav>
+</div></header>
+
+<main class="container">
+<section id="buscador">
+  <label for="q" class="qlab">Buscar en el texto</label>
+  <input id="q" type="search" placeholder="Ej.: Walsh, &quot;operación cóndor&quot;, desapare*" autocomplete="off">
+  <p class="ayuda">Todas las palabras deben aparecer. Frase exacta entre comillas. Comodín: <span class="mono">*</span> al final o en medio de una palabra. Las páginas con texto de calidad baja no se buscan por texto; esos documentos aparecen por sus metadatos.</p>
+  <div class="filtros">
+    <div><label for="f-ag">Agencia</label><select id="f-ag"><option value="">Todas</option></select></div>
+    <div><span class="lbl">Años</span><div class="anios"><input id="f-desde" type="number" placeholder="desde" aria-label="desde el año"><input id="f-hasta" type="number" placeholder="hasta" aria-label="hasta el año"></div></div>
+    <div><label for="f-tipo">Tipo</label><select id="f-tipo"><option value="">Todos</option></select></div>
+    <div><label for="f-clas">Clasificación</label><select id="f-clas"><option value="">Todas</option></select></div>
+    <div><label for="f-cal">Calidad del texto</label><select id="f-cal"><option value="">Todas</option><option value="buena">Buena (todas las páginas legibles)</option><option value="mixta">Mixta</option><option value="baja">Baja (la mitad o más)</option></select></div>
+    <div><label for="f-ret">Páginas retenidas</label><select id="f-ret"><option value="">Indistinto</option><option value="1">Tiene páginas retenidas</option><option value="0">No tiene</option></select></div>
+  </div>
+  <div class="terminos" id="f-terms"><span class="lbl">Menciona</span></div>
+  <div class="barra">
+    <span id="contador">…</span><span id="estado" role="status">Cargando documentos…</span>
+    <span class="der"><label for="orden">Orden</label><select id="orden"><option value="rel">Relevancia</option><option value="fa">Fecha (antiguos primero)</option><option value="fd">Fecha (recientes primero)</option></select>
+    <button id="csv" class="sec" type="button">Bajar CSV</button><button id="limpiar" class="sec" type="button">Limpiar</button></span>
+  </div>
+  <ol id="res"></ol>
+  <button id="mas" class="sec" type="button" hidden>Mostrar 50 más</button>
+</section>
+<section id="ficha" hidden></section>
+<section id="tiempo" hidden>
+  <h2>Línea de tiempo, 1974-1985</h2>
+  <div class="t-ctrl">
+    <div><span class="lbl">Medida</span><span class="seg"><button type="button" data-m="docs" aria-pressed="true">Documentos</button><button type="button" data-m="pags" aria-pressed="false">Páginas</button></span></div>
+    <div><label for="t-tema">Tema (menciona)</label><select id="t-tema"><option value="">Todos los documentos</option></select></div>
+    <div><label for="t-ag">Agencia</label><select id="t-ag"><option value="">Todas</option></select></div>
+  </div>
+  <div class="leyenda" id="t-ley"></div>
+  <div class="panel">
+    <h3 id="t-tit">Documentos por mes y agencia</h3>
+    <p class="sub">Clic en una columna: abre el buscador con ese mes<span id="t-sub2"></span>.</p>
+    <div class="viz" id="t-barras"></div>
+  </div>
+  <div class="panel">
+    <h3>Páginas retenidas por año, % sobre el total de páginas del año</h3>
+    <p class="sub" id="t-ret-sub"></p>
+    <div class="viz" id="t-ret"></div>
+  </div>
+  <details class="tabla"><summary>Ver los datos como tabla (por año)</summary><div id="t-tabla"></div></details>
+  <div class="notas" id="t-notas"></div>
+</section>
+<section id="retratos" hidden>
+  <h2>Retratos</h2>
+  <div class="r-intro">
+    <p>Figuras con rol público en la época, agrupadas por perfil. La lista base sale de la bibliografía (Novaro y Palermo, CONADEP, Canelo, Verbitsky); se agregaron las figuras públicas nombradas en más de 30 documentos. No hay fichas de víctimas, detenidos ni informantes.</p>
+    <p>Las cifras cuentan documentos que nombran a la figura, sin las copias. Las agencias con texto poco legible (DOD_OSD4, DOD_ARMY, DOD_NAVY) casi no aportan menciones. Cada retrato dice cómo se reconoce el nombre y, si se revisó una muestra, cuántas menciones eran correctas. El detalle está en <a href="#metodo">Método</a>.</p>
+  </div>
+  <div id="r-perfiles"><p class="cargando" role="status">Cargando retratos…</p></div>
+  <div class="pocos" id="r-pocos"></div>
+</section>
+<section id="retrato" hidden></section>
+<section id="metodo" hidden>
+  <h2>Método</h2>
+  <h3>Fuente</h3>
+  <p>Los documentos son los del Argentina Declassification Project, publicados por la Oficina del Director de Inteligencia Nacional de EE.UU. en intel.gov como un archivo ZIP por agencia. Se procesaron 4.898 documentos y 74.407 páginas de 16 agencias, en las 17 carpetas que publica el proyecto.</p>
+  <h3>Lectura automática del texto (OCR)</h3>
+  <p>Las páginas son imágenes escaneadas. El texto se obtuvo con Tesseract, página por página. Cada página recibió una puntuación de confianza y una proporción de palabras de diccionario. Con confianza menor a 45 o menos del 35% de palabras de diccionario, la página queda como de calidad baja: se muestra en la ficha y no entra en la búsqueda, la línea de tiempo por temas ni los retratos.</p>
+  <p>El programa tomó algunas decisiones solo, cada 500 páginas: repetir la lectura en castellano cuando el texto parecía estar en ese idioma y bajar los umbrales cuando los reintentos no mejoraban la confianza. Todas quedaron registradas con fecha y motivo. Resultado: 58,3% de páginas legibles, 35,4% de calidad baja y 6,2% vacías; 578 son hojas de retención (páginas que la agencia no desclasificó).</p>
+  <h3>Calidad por agencia</h3>
+  <p>La legibilidad cambia mucho según la agencia. Las de menor proporción de páginas legibles casi no aportan a la búsqueda ni a los retratos.</p>
+  <div id="m-ocr"><p class="cargando">Calculando…</p></div>
+  <h3>Duplicados</h3>
+  <p>Algunos cables se entregaron dos veces, por la misma agencia o por dos (State con Archives o con la CIA). Se compararon número de cable y cuerpo del texto: 312 documentos (1.079 páginas, 278 grupos, 10 entre agencias) son copias de otro. Quedan en el buscador, marcados, y no se cuentan en la línea de tiempo ni en los retratos.</p>
+  <h3>Metadatos y validación</h3>
+  <p>Fecha, tipo, clasificación, emisor y receptor se extrajeron por reglas del texto y del nombre de archivo. Se compararon con la base de desclasificados.org.ar en los documentos que se pueden emparejar:</p>
+  <table class="cifras"><thead><tr><th>Campo</th><th>Coincidencia</th><th>Base</th></tr></thead><tbody>
+    <tr><td>Año</td><td class="num">85%</td><td class="num">2.477 documentos</td></tr>
+    <tr><td>Tipo de documento</td><td class="num">88,6%</td><td class="num">2.260</td></tr>
+    <tr><td>Emisor</td><td class="num">94,8%</td><td class="num">2.077</td></tr>
+    <tr><td>Alias de las figuras</td><td class="num">99,1%</td><td class="num">216 menciones</td></tr>
+  </tbody></table>
+  <p>La coincidencia es menor en la CIA (tipo 62,5%, emisor 74,5%). La cifra de alias es provisoria: la muestra se clasificó por reglas y todavía no la revisó una persona. Antes de separar a los dos Saint Jean y de asignar “General Menéndez” era 96,2% sobre 210 menciones.</p>
+  <h3>Retratos</h3>
+  <p>Una mención es una coincidencia de los nombres de cada figura (expresiones regulares con variantes de grafía y errores de lectura) en páginas legibles. Las firmas automáticas al pie de los cables no cuentan. Los nombres ambiguos se resolvieron así: Saint Jean solo cuenta con el nombre de pila (Ibérico o Alfredo) y “General Menéndez” se asigna a Luciano Benjamín Menéndez. Las palabras distintivas se calculan con log-odds con prior informativo (Monroe, Colaresi y Quinn, 2008) sobre una ventana de diez palabras a cada lado; se muestran las de z mayor o igual a 1,96. Las citas se eligen al azar con semilla fija.</p>
+  <h3>Lo que falta validar</h3>
+  <ul>
+    <li>La revisión humana de la muestra de alias.</li>
+    <li>Las fechas, tipos y emisores de los documentos que no tienen par en desclasificados.org.ar, sobre todo de las agencias de Defensa.</li>
+    <li>Emisores con errores de lectura que quedaron como texto sin sentido.</li>
+    <li>Seis fechas fuera de 1970-1990, tomadas de desclasificados.org.ar.</li>
+  </ul>
+  <h3>Ética</h3>
+  <p>No hay fichas, filtros ni listas de víctimas, detenidos, desaparecidos ni informantes. Las figuras tienen rol público en la época. Se descartan las citas al azar que nombran a una persona que no está en la lista de figuras cerca de palabras como detenido, desaparecido, secuestrado, torturado, preso o fuente. El texto completo de cada documento se publica tal como lo desclasificó la agencia.</p>
+  <h3>Fuentes y licencias</h3>
+  <p>Los documentos son obras del gobierno de EE.UU. y están en dominio público. Los originales se bajan de intel.gov. De la base de desclasificados.org.ar se usan solo la fecha, el tipo y el emisor, para completar vacíos, y la ficha de cada documento indica cuándo. Cita: Memoria Abierta, CELS, Abuelas de Plaza de Mayo (2019-2021). Base de relevamiento de documentos desclasificados de EE.UU. <a href="https://desclasificados.org.ar">desclasificados.org.ar</a>.</p>
+  <h3>Cómo se hizo</h3>
+  <p>Todo el proceso es reproducible con los <a href="scripts/">scripts</a>: lectura del texto (<a href="scripts/procesar.py">procesar.py</a>), metadatos (<a href="scripts/metadatos.py">metadatos.py</a>), duplicados (<a href="scripts/duplicados.py">duplicados.py</a>), datos del sitio (<a href="scripts/construir.py">construir.py</a>), retratos (<a href="scripts/retratos.py">retratos.py</a> y <a href="scripts/figuras.csv">figuras.csv</a>) y auditoría (<a href="scripts/auditar.py">auditar.py</a>).</p>
+</section>
+</main>
+<footer class="pie"><div class="container"><p><a href="../">Volver a Cablegate</a>. Documentos de dominio público (Argentina Declassification Project, intel.gov). Versión beta, 10 de diciembre de 2026.</p></div></footer>
+<div id="tip" hidden></div>
+<script src="../lib/d3.min.js"></script>
+
+<script>
+const ZIP = ag => `https://www.intel.gov/assets/documents/argentina/ADP_${ag}.zip`;
+const TERMS = {montoneros:"Montoneros", erp:"ERP", condor:"Cóndor", videla:"Videla", massera:"Massera", viola:"Viola", galtieri:"Galtieri", desaparecidos:"desaparecidos", malvinas:"Malvinas", mundial:"Mundial 78", cidh:"CIDH", timerman:"Timerman", walsh:"Walsh", santucho:"Santucho", nuclear:"nuclear", beagle:"Beagle"};
+const FUENTE = {texto:"texto del documento", nombre_archivo:"nombre del archivo", plantilla:"plantilla de la agencia", fuzzy:"texto (coincidencia aproximada)", "desclasificados.org.ar":"Memoria Abierta, CELS, Abuelas de Plaza de Mayo (2019-2021), base de desclasificados.org.ar"};
+/* agencias agrupadas (DIA1-3 → DIA, OSD1-4 → OSD) y paleta fija, compartida por buscador, ficha y línea de tiempo */
+const GRUPOS = ["State", "Archives", "CIA", "DIA", "OSD", "FBI", "Otras DoD", "DOJ"];
+const COLOR = {State:"var(--ag-state)", Archives:"var(--ag-archives)", CIA:"var(--ag-cia)", DIA:"var(--ag-dia)", OSD:"var(--ag-osd)", FBI:"var(--ag-fbi)", "Otras DoD":"var(--ag-otras)", DOJ:"var(--ag-doj)"};
+const grupo = a => /DIA/.test(a) ? "DIA" : /OSD/.test(a) ? "OSD" : /^DOD_/.test(a) ? "Otras DoD" : a;
+const NOMBRE_G = {State:"State (Departamento de Estado)", Archives:"Archives (NARA)", "Otras DoD":"Otras DoD (Navy, Army, USAF, SOUTHCOM, JS)"};
+const dot = g => `<span class="dot" style="background:${COLOR[g]}" aria-hidden="true"></span>`;
+let MES = "";  // filtro de mes que llega desde la línea de tiempo: "AAAA-MM" o "sin" (sin fecha)
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let DOCS = [], BYID = {}, TEXTO = {}, BAJA = {}, RES = [], SHOWN = 0, AGS = [];
+const pend = {};
+
+async function gz(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
+  const ds = r.body.pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(ds).text());
+}
+function cargar(tipo, ag) {
+  const store = tipo === "texto" ? TEXTO : BAJA, k = tipo + ag;
+  if (store[ag]) return Promise.resolve(store[ag]);
+  return pend[k] ??= gz(`datos/${tipo}/${ag}.json.gz`).then(x => (store[ag] = x));
+}
+
+/* ---- consulta ---- */
+function parse(q) {
+  const out = [], re = /"([^"]+)"|(\S+)/g; let m;
+  while ((m = re.exec(q))) {
+    const raw = (m[1] ?? m[2]).trim(); if (!raw) continue;
+    const pat = raw.split(/\s+/).map(w => w.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[\\p{L}\\p{N}]*")).join("[\\s\\-]+");
+    out.push({raw, re: new RegExp(`(?<![\\p{L}\\p{N}])${pat}(?![\\p{L}\\p{N}])`, "giu")});
+  }
+  return out;
+}
+function count(re, s, cap = 30) { re.lastIndex = 0; let n = 0; while (n < cap && re.exec(s)) n++; return n; }
+function metaStr(d) { return [d.titulo, d.asunto, d.emisor, d.receptor, d.archivo, d.num, d.tipo, d.clasif].filter(Boolean).join(", "); }
+function highlight(text, terms) {
+  let h = esc(text);
+  for (const t of terms) { const r = new RegExp(t.re.source, "giu"); h = h.replace(r, m => `<mark>${m}</mark>`); }
+  return h;
+}
+function frag(text, terms) {
+  for (const t of terms) { t.re.lastIndex = 0; const m = t.re.exec(text); if (m) {
+    const a = Math.max(0, m.index - 140), b = Math.min(text.length, m.index + m[0].length + 160);
+    return (a ? "…" : "") + highlight(text.slice(a, b).replace(/\s*\n\s*/g, " "), terms) + (b < text.length ? "…" : "");
+  } }
+  return "";
+}
+
+function filtros() {
+  const v = id => $(id).value;
+  const terms = [...document.querySelectorAll("#f-terms input:checked")].map(x => x.value);
+  const desde = +v("#f-desde") || null, hasta = +v("#f-hasta") || null;
+  const mesOk = d => !MES || (MES === "sin" ? !d.fecha : (d.fecha || "").startsWith(MES));
+  return d => mesOk(d) && (!v("#f-ag") || grupo(d.agencia) === v("#f-ag")) && (!v("#f-tipo") || d.tipo === v("#f-tipo")) && (!v("#f-clas") || d.clasif === v("#f-clas"))
+    && (!v("#f-cal") || d.calidad === v("#f-cal")) && (!v("#f-ret") || (v("#f-ret") === "1") === ((d.pret || 0) > 0))
+    && (!desde || (d.anio && d.anio >= desde)) && (!hasta || (d.anio && d.anio <= hasta))
+    && terms.every(t => (d.terminos || []).includes(t));
+}
+
+let gen = 0;
+async function buscar() {
+  const my = ++gen, t0 = performance.now();
+  const q = $("#q").value.trim(), terms = parse(q), ok = filtros();
+  let cand = DOCS.filter(ok);
+  if (terms.length) {
+    const ags = [...new Set(cand.map(d => d.agencia))].filter(a => !TEXTO[a]);
+    if (ags.length) {
+      $("#estado").textContent = `Cargando texto de ${ags.length} agencia(s)…`;
+      await Promise.all(ags.map(a => cargar("texto", a)));
+      if (my !== gen) return;
+    }
+    const out = [];
+    for (const d of cand) {
+      const pages = TEXTO[d.agencia]?.[d.id] || [], ms = metaStr(d);
+      let score = 0, okAll = true, pag = null, fr = "";
+      for (const t of terms) {
+        let n = count(t.re, ms) * 3, first = null;
+        for (const p of pages) { const c = count(t.re, p[2]); if (c) { n += c; if (first === null) first = p; } }
+        if (!n) { okAll = false; break; }
+        score += Math.log(1 + n);
+        if (!pag && first) pag = first;
+      }
+      if (!okAll) continue;
+      if (pag) fr = frag(pag[2], terms); else fr = frag(ms, terms);
+      out.push({d, score, pag: pag ? pag[0] : null, fr});
+    }
+    cand = out;
+  } else cand = cand.map(d => ({d, score: 0, pag: null, fr: ""}));
+  if (my !== gen) return;
+  RES = cand; ordenar();
+  const ms = Math.round(performance.now() - t0);
+  $("#contador").innerHTML = `${RES.length.toLocaleString("es-AR")} documento${RES.length === 1 ? "" : "s"}`
+    + (MES ? ` <span class="chip">${MES === "sin" ? "sin fecha" : "mes " + MES}<button type="button" id="quitar-mes" aria-label="quitar filtro de mes">×</button></span>` : "");
+  $("#quitar-mes")?.addEventListener("click", () => { MES = ""; buscar(); });
+  $("#estado").textContent = terms.length ? `búsqueda en texto: ${ms} ms` : "";
+  window.__ultimaBusquedaMs = ms;
+}
+function fueraDePeriodo(d) { const a = (d.fecha || "").slice(0, 4); return !!a && (a < "1974" || a > "1985"); }
+function ordenar() {
+  const o = $("#orden").value, f = r => r.d.fecha || (o === "fd" ? "0" : "9"), z = r => fueraDePeriodo(r.d) ? 1 : 0;
+  if (o === "rel" && RES.some(r => r.score)) RES.sort((a, b) => b.score - a.score || z(a) - z(b) || f(a).localeCompare(f(b)));
+  else if (o === "fd") RES.sort((a, b) => z(a) - z(b) || f(b).localeCompare(f(a)));
+  else RES.sort((a, b) => z(a) - z(b) || f(a).localeCompare(f(b)));
+  SHOWN = 0; $("#res").innerHTML = ""; mas();
+  if (!RES.length) $("#res").innerHTML = `<li class="vacio"><b>Ningún documento cumple la búsqueda.</b> Probá con menos palabras, un comodín (<span class="mono">desapare*</span>) o sin filtros. Las páginas con texto de calidad baja no se buscan por texto.</li>`;
+}
+function tituloDe(d) { const t = d.asunto || d.titulo; if (!t) return d.archivo.split("/").pop(); return d.agencia === "CIA" && t.length >= 24 && !/[.)\]]$/.test(t) ? t.trimEnd() + "…" : t; }
+function mas() {
+  const q = encodeURIComponent($("#q").value.trim());
+  const html = RES.slice(SHOWN, SHOWN + 50).map(r => { const d = r.d;
+    const href = `#doc/${d.id}${r.pag ? "/" + r.pag : ""}`;
+    return `<li>${dot(grupo(d.agencia))}<a class="r-tit" href="${href}">${esc(tituloDe(d))}</a>
+      <div class="r-meta">${[d.fecha || "sin fecha", d.agencia, d.tipo, d.clasif, d.paginas + " p.", r.pag && "coincidencia en p. " + r.pag].filter(Boolean).map(esc).join(", ")}
+      ${fueraDePeriodo(d) ? `<span class="tag">fecha a revisar</span>` : ""}${d.pret ? `<span class="tag ret">${d.pret} p. retenida${d.pret > 1 ? "s" : ""}</span>` : ""}${d.calidad !== "buena" ? `<span class="tag">texto ${d.calidad === "baja" ? "de calidad baja" : "mixto"}</span>` : ""}${d.dup ? `<span class="tag">copia de ${esc(d.dup)}</span>` : ""}</div>
+      ${r.fr ? `<div class="frag">${r.fr}</div>` : ""}</li>`; }).join("");
+  $("#res").insertAdjacentHTML("beforeend", html);
+  SHOWN = Math.min(RES.length, SHOWN + 50); $("#mas").hidden = SHOWN >= RES.length;
+}
+function csv() {
+  const cols = ["id","agencia","fecha","tipo","clasif","titulo","asunto","emisor","receptor","paginas","pret","calidad","archivo"];
+  const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [cols.concat(["pagina_coincidencia","fragmento"]).join(",")].concat(RES.map(r => cols.map(k => c(r.d[k])).concat([c(r.pag), c(r.fr.replace(/<[^>]+>/g, ""))]).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + rows.join("\n")], {type: "text/csv"}));
+  a.download = "resultados.csv"; a.click();
+}
+
+/* ---- ficha ---- */
+async function ficha(id, pagina) {
+  const d = BYID[id], el = $("#ficha");
+  $("#buscador").hidden = true; el.hidden = false; window.scrollTo(0, 0);
+  if (!d) { el.innerHTML = `<a class="volver" href="#">Volver al buscador</a><p>No existe el documento ${esc(id)}.</p>`; return; }
+  const F = k => d.fuente?.[k] ? (FUENTE[d.fuente[k]] || d.fuente[k]) : "";
+  const fila = (n, v, k) => v ? `<tr><th>${n}</th><td>${v}</td><td class="f">${k ? "fuente: " + esc(F(k) || "sin dato") : ""}</td></tr>` : "";
+  const enZip = d.archivo.startsWith("ADP_") ? d.archivo.split("/").slice(1).join("/") : d.archivo;
+  el.innerHTML = `<a class="volver" href="#">Volver a los resultados</a>
+    <p class="r-meta">${esc(d.id)}</p><h2>${esc(tituloDe(d))}</h2>
+    <table class="meta"><tbody>
+      ${fila("Fecha", esc(d.fecha), "fecha")}${fila("Tipo", esc(d.tipo), "tipo")}${fila("Clasificación", esc(d.clasif), "clasif")}
+      ${fila("Asunto", esc(d.asunto), "asunto")}${fila("Título", esc(d.titulo), null)}${fila("Emisor", esc(d.emisor), "emisor")}${fila("Receptor", esc(d.receptor), "receptor")}
+      ${fila("Agencia", dot(grupo(d.agencia)) + esc(d.agencia) + (grupo(d.agencia) !== d.agencia ? ` (grupo ${esc(grupo(d.agencia))})` : ""))}${fila("Número de documento", esc(d.num))}
+      ${fila("Páginas", `${d.paginas}${d.pret ? `, ${d.pret} retenida(s), códigos ${esc(d.codret || "sin dato")}` : ""}, ${d.pbaja || 0} con texto de calidad baja`)}
+      ${d.dup ? fila("Duplicado", `copia de <a href="#doc/${esc(d.dup)}">${esc(d.dup)}</a> (texto casi idéntico); no se cuenta en la línea de tiempo ni en los retratos`) : ""}
+      ${fila("Idioma", esc(d.lang))}
+      ${fila("Menciona", (d.terminos || []).map(t => TERMS[t]).join(", "))}
+      ${fila("Original", `<a href="${ZIP(d.agencia)}">ADP_${esc(d.agencia)}.zip</a> (intel.gov, no hay enlace a cada PDF) → <span class="mono">${esc(enZip)}</span>`)}
+    </tbody></table>
+    <div class="cols"><div id="paginas"><p class="cargando" role="status">Cargando el texto de las páginas…</p></div><aside id="rel"></aside></div>`;
+  const rel = (d.rel || []).map(([rid, mot]) => BYID[rid] && `<li><a href="#doc/${rid}">${esc(tituloDe(BYID[rid]))}</a><small>${esc(BYID[rid].fecha || "sin fecha")}, ${esc(mot)}</small></li>`).filter(Boolean);
+  $("#rel").innerHTML = `<h3>Documentos relacionados</h3>${rel.length ? `<ul>${rel.join("")}</ul>` : `<p class="ayuda">Ninguno por expediente, prefijo de archivo o fecha.</p>`}`;
+  const [a, b] = await Promise.all([cargar("texto", d.agencia), cargar("baja", d.agencia)]);
+  if (BYID[id] !== d || $("#ficha").hidden) return;
+  const pags = new Map([...(a[id] || []), ...(b[id] || [])].map(p => [p[0], p]));
+  const terms = parse($("#q").value.trim());
+  let html = "";
+  for (let n = 1; n <= d.paginas; n++) {
+    const p = pags.get(n), est = p ? p[1] : -1;
+    const cls = est === 2 ? "ret" : est === 1 ? "baja" : "";
+    const nota = est === 2 ? "Página retenida por la agencia (no desclasificada)." : est === 1 ? "Texto de calidad baja: puede ser ilegible o incompleto. Esta página no se busca por texto." : est === -1 ? "Sin texto extraído." : "";
+    html += `<div class="pag ${cls}" id="p${n}"><h3>Página ${n} de ${d.paginas}</h3>${nota ? `<p class="nota">${nota}</p>` : ""}${p && p[2] ? `<pre>${terms.length ? highlight(p[2], terms) : esc(p[2])}</pre>` : ""}</div>`;
+  }
+  $("#paginas").innerHTML = html;
+  if (pagina) document.getElementById("p" + pagina)?.scrollIntoView();
+}
+
+/* ---- línea de tiempo ---- */
+const T_TERMS = ["montoneros","erp","condor","desaparecidos","malvinas","mundial","cidh","timerman","walsh","santucho","nuclear","beagle","videla","massera","viola","galtieri"];
+const HITOS = [  // [inicio, fin (o null), rótulo]
+  ["1976-03-24", null, "Golpe, 24/3/1976"], ["1977-01-20", null, "Asume Carter"], ["1977-08-01", null, "Derian, subsec. DD.HH. (1977)"],
+  ["1978-06-01", "1978-06-25", "Mundial 78"], ["1979-09-06", null, "Visita de la CIDH"], ["1980-10-13", null, "Nobel a Pérez Esquivel"],
+  ["1982-04-02", "1982-06-14", "Malvinas"], ["1983-10-30", null, "Elecciones"], ["1984-09-20", null, "Informe CONADEP"]];
+const MESES = d3.range(1974, 1986).flatMap(y => d3.range(1, 13).map(m => `${y}-${String(m).padStart(2, "0")}`));
+const ANIOS = d3.range(1974, 1986);
+const T = {medida: "docs", tema: "", ag: ""};
+const BASE_MIN = 500;
+/* agencias con menos de la mitad de sus páginas legibles: subrepresentadas en el texto (búsqueda, temas, retratos) */
+function notaOCR() {
+  const ag = d3.rollups(DOCS, v => [d3.sum(v, d => d.paginas), d3.sum(v, d => d.pbaja || 0)], d => d.agencia)
+    .map(([a, [p, b]]) => [a, p ? 100 * (p - b) / p : 0]).filter(([, l]) => l < 50).sort((a, b) => a[1] - b[1]);
+  return ag.length ? `Calidad del texto: ${ag.map(([a, l]) => `${esc(a)} tiene ${Math.round(l)}% de páginas legibles`).join("; ")}. Esas agencias cuentan en las barras por sus metadatos, pero están subrepresentadas en todo lo que depende del texto: los temas («menciona»), la búsqueda y los retratos.` : "";
+}  // páginas: por debajo, el % de retenidas de un año se marca como base chica
+const nf = n => n.toLocaleString("es-AR");
+const tip = (ev, html) => { const t = $("#tip"); if (!html) { t.hidden = true; return; } t.innerHTML = html; t.hidden = false;
+  const r = t.getBoundingClientRect(); let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  t.style.left = x + "px"; t.style.top = y + "px"; };
+
+function tiempoInit() {
+  $("#t-tema").insertAdjacentHTML("beforeend", T_TERMS.map(k => `<option value="${k}">${TERMS[k]}</option>`).join(""));
+  $("#t-ag").insertAdjacentHTML("beforeend", GRUPOS.map(g => `<option value="${g}">${g}</option>`).join(""));
+  $("#t-ley").innerHTML = GRUPOS.map(g => `<span>${dot(g)}${esc(NOMBRE_G[g] || g)}</span>`).join("");
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    T.medida = b.dataset.m; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); tiempo(); }));
+  $("#t-tema").addEventListener("change", e => { T.tema = e.target.value; tiempo(); });
+  $("#t-ag").addEventListener("change", e => { T.ag = e.target.value; tiempo(); });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!$("#tiempo").hidden) tiempo(); }, 150); });
+  // nota fija con las cifras del corpus completo
+  const U = DOCS.filter(d => !d.dup), ndup = DOCS.length - U.length;
+  const sin = U.filter(d => !d.fecha).length, soloAnio = U.filter(d => d.fecha && d.fecha.length === 4).length;
+  const fuera = U.filter(d => d.fecha && (d.anio < 1974 || d.anio > 1985)).length;
+  $("#t-notas").innerHTML = `<p>Las barras cuentan los documentos desclasificados que llevan cada fecha. Cada agencia eligió qué entregar, con criterios propios, y varias concentran sus documentos en pocos años. Por eso un pico muestra qué entregaron las agencias sobre ese período.</p>
+    <p>Se cuentan ${nf(U.length)} documentos. Otros ${nf(ndup)} son copias de un documento del corpus (el mismo texto entregado dos veces o por dos agencias) y quedan afuera.</p>
+    <p>${nf(sin)} documentos (${Math.round(100 * sin / U.length)}%) no tienen fecha y van en la columna aparte. Otros ${nf(soloAnio)} tienen solo el año y no entran en las barras mensuales; ${nf(fuera)} tienen fecha fuera de 1974-1985.</p>
+    <p>${notaOCR()}</p>
+    <p>Las fechas se extrajeron en forma automática. Comparadas con la base de desclasificados.org.ar, el año coincide en el 85% de los documentos comparables y el mes en el 81%. La ficha de cada documento dice de dónde sale su fecha.</p>
+    <p>Un tema indica que el documento menciona la palabra en su texto o en sus metadatos, aunque no trate el tema.</p>`;
+}
+
+function tiempo() {
+  const medida = d => T.medida === "docs" ? 1 : d.paginas;
+  const sel = DOCS.filter(d => !d.dup && (!T.tema || (d.terminos || []).includes(T.tema)) && (!T.ag || grupo(d.agencia) === T.ag));
+  const series = T.ag ? [T.ag] : GRUPOS;
+  const idx = new Map(MESES.map((m, i) => [m, i]));
+  const filas = MESES.map(m => Object.fromEntries([["mes", m], ...series.map(g => [g, 0])]));
+  const sinF = Object.fromEntries(series.map(g => [g, 0]));
+  for (const d of sel) {
+    const g = grupo(d.agencia), v = medida(d);
+    if (!d.fecha) sinF[g] += v;
+    else if (d.fecha.length >= 7 && idx.has(d.fecha.slice(0, 7))) filas[idx.get(d.fecha.slice(0, 7))][g] += v;
+  }
+  const unidad = T.medida === "docs" ? "documentos" : "páginas";
+  $("#t-tit").textContent = `${unidad[0].toUpperCase() + unidad.slice(1)} por mes${T.ag ? ", " + T.ag : " y agencia"}${T.tema ? ", que mencionan " + TERMS[T.tema] : ""}`;
+  $("#t-sub2").textContent = [T.ag && "la agencia " + T.ag, T.tema && "el tema " + TERMS[T.tema]].filter(Boolean).map(s => " y " + s).join("");
+
+  /* barras apiladas */
+  const box = $("#t-barras"), W = Math.max(640, box.clientWidth), H = 360;
+  const m = {t: 64, r: 8, b: 28, l: 44}, sinW = 46, gap = 26;
+  const xr = [m.l, W - m.r - sinW - gap];
+  const x = d3.scaleBand(MESES, xr).paddingInner(0.12);
+  const stack = d3.stack().keys(series)(filas);
+  const tot = filas.map(f => d3.sum(series, g => f[g])), totSin = d3.sum(series, g => sinF[g]);
+  const y = d3.scaleLinear([0, d3.max(tot) || 1], [H - m.b, m.t]).nice();
+  const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "img")
+    .attr("aria-label", `${unidad} por mes, 1974-1985, apiladas por agencia`);
+  svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(xr[1] - m.l)).tickFormat(d3.format("~s")))
+    .call(g => g.select(".domain").remove()).call(g => g.selectAll(".tick line").attr("stroke-opacity", 0.7));
+  svg.append("g").attr("transform", `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(MESES.filter(s => s.endsWith("-01"))).tickFormat(s => s.slice(0, 4)).tickSizeOuter(0))
+    .call(g => g.selectAll("text").attr("text-anchor", "start").attr("dx", -2));
+  // hitos: líneas verticales y rótulos escalonados en tres renglones
+  const xf = s => { const k = s.slice(0, 7); return idx.has(k) ? x(k) + x.bandwidth() * ((+s.slice(8, 10) || 15) - 1) / 30 : null; };
+  const hg = svg.append("g"), ht = svg.append("g");
+  const ocup = [-1e9, -1e9, -1e9];
+  for (const [a, b, lab] of HITOS) {
+    const x0 = xf(a), x1 = b ? xf(b) + x.bandwidth() / 30 : null; if (x0 == null) continue;
+    const g = hg.append("g").attr("class", "hito");
+    if (x1) g.append("rect").attr("x", x0).attr("width", Math.max(2, x1 - x0)).attr("y", m.t - 6).attr("height", H - m.b - m.t + 6).attr("fill", "var(--color-ink)").attr("opacity", 0.07);
+    g.append("line").attr("x1", x0).attr("x2", x0).attr("y1", m.t - 6).attr("y2", H - m.b).attr("stroke", "var(--color-ink-2)").attr("stroke-width", 1).attr("stroke-dasharray", "2 2");
+    const tw = lab.length * 6.2 + 10; let fila = ocup.findIndex(e => e < x0); if (fila < 0) fila = 2; ocup[fila] = x0 + tw;
+    const ty = 14 + fila * 15;
+    g.append("line").attr("x1", x0).attr("x2", x0).attr("y1", ty + 3).attr("y2", m.t - 6).attr("stroke", "var(--color-rule-2)").attr("stroke-width", 0.6);
+    ht.append("rect").attr("x", x0 + 1).attr("y", ty - 10).attr("width", lab.length * 5.6 + 4).attr("height", 13).attr("fill", "var(--color-sheet)");
+    ht.append("text").attr("class", "hito").attr("x", x0 + 3).attr("y", ty).attr("paint-order", "stroke").attr("stroke", "var(--color-sheet)").attr("stroke-width", 3).attr("stroke-linejoin", "round").text(lab);
+  }
+  // segmentos
+  svg.append("g").selectAll("g").data(stack).join("g").attr("fill", s => COLOR[s.key])
+    .selectAll("rect").data(s => s).join("rect").attr("x", (d, i) => x(MESES[i])).attr("width", x.bandwidth())
+    .attr("y", d => y(d[1])).attr("height", d => Math.max(0, y(d[0]) - y(d[1]))).attr("stroke", "var(--color-sheet)").attr("stroke-width", 0.6);
+  // columna "sin fecha"
+  const xs = xr[1] + gap, ySin = d3.scaleLinear([0, Math.max(totSin, y.domain()[1])], [H - m.b, m.t]);
+  let acc = 0;
+  const gs = svg.append("g");
+  for (const g of series) { const v = sinF[g]; if (!v) continue;
+    gs.append("rect").attr("x", xs).attr("width", sinW).attr("y", ySin(acc + v)).attr("height", ySin(acc) - ySin(acc + v)).attr("fill", COLOR[g]).attr("stroke", "var(--color-sheet)").attr("stroke-width", 1); acc += v; }
+  svg.append("line").attr("x1", xs - gap / 2).attr("x2", xs - gap / 2).attr("y1", m.t - 6).attr("y2", H - m.b + 18).attr("stroke", "var(--color-rule-2)");
+  svg.append("text").attr("x", xs + sinW / 2).attr("y", H - m.b + 16).attr("text-anchor", "middle").text("sin fecha");
+  svg.append("text").attr("x", xs + sinW / 2).attr("y", ySin(totSin) - 5).attr("text-anchor", "middle").attr("style", "fill:var(--color-ink);font-weight:600").text(nf(totSin));
+  if (totSin > y.domain()[1]) svg.append("text").attr("x", xs + sinW / 2).attr("y", m.t - 22).attr("text-anchor", "middle").text("otra escala");
+  // capa de interacción: columna entera (tooltip + clic → buscador)
+  const desglose = f => series.filter(g => f[g]).map(g => `${dot(g)}${esc(g)}: ${nf(f[g])}`).join("<br>");
+  const fmtMes = s => new Date(s + "-15").toLocaleDateString("es-AR", {month: "long", year: "numeric"});
+  svg.append("g").selectAll("rect").data(filas).join("rect").attr("class", "col").attr("fill", "transparent").style("cursor", "pointer")
+    .attr("x", f => x(f.mes) - x.step() * 0.06).attr("width", x.step()).attr("y", m.t - 6).attr("height", H - m.b - m.t + 6)
+    .on("mousemove", (ev, f) => tip(ev, `<strong>${fmtMes(f.mes)}</strong>, ${nf(d3.sum(series, g => f[g]))} ${unidad}<br>${desglose(f)}`))
+    .on("mouseleave", ev => tip(ev)).on("click", (ev, f) => irBuscador(f.mes));
+  svg.append("rect").attr("class", "col").attr("x", xs - 4).attr("width", sinW + 8).attr("y", m.t - 6).attr("height", H - m.b - m.t + 6).attr("fill", "transparent").style("cursor", "pointer")
+    .on("mousemove", ev => tip(ev, `<strong>Sin fecha</strong>, ${nf(totSin)} ${unidad}<br>${desglose(sinF)}`)).on("mouseleave", ev => tip(ev)).on("click", () => irBuscador("sin"));
+  box.replaceChildren(svg.node());
+
+  /* % de páginas retenidas por año */
+  const ret = ANIOS.map(a => { const ds = sel.filter(d => d.anio === a); const p = d3.sum(ds, d => d.paginas), r = d3.sum(ds, d => d.pret || 0);
+    const porG = d3.rollups(ds.filter(d => d.pret), v => d3.sum(v, d => d.pret), d => grupo(d.agencia)).sort((a, b) => b[1] - a[1]);
+    return {a, p, r, pct: p ? 100 * r / p : null, porG, chica: p < BASE_MIN}; });
+  const totR = d3.sum(sel, d => d.pret || 0), diaR = d3.sum(sel.filter(d => grupo(d.agencia) === "DIA"), d => d.pret || 0);
+  $("#t-ret-sub").textContent = totR ? `${nf(totR)} páginas retenidas en la selección; ${Math.round(100 * diaR / totR)}% son de DIA. Base: páginas de los documentos con año, por el año de su fecha. Círculos vacíos: años con menos de ${nf(BASE_MIN)} páginas de base, donde el porcentaje es inestable.` : "No hay páginas retenidas en esta selección.";
+  const box2 = $("#t-ret"), H2 = 170, m2 = {t: 14, r: 8, b: 26, l: 44};
+  const x2 = d3.scalePoint(ANIOS, [m.l + 10, xr[1] - 10]);
+  const y2 = d3.scaleLinear([0, Math.max(1, d3.max(ret, r => r.pct) || 0)], [H2 - m2.b, m2.t]).nice();
+  const s2 = d3.create("svg").attr("width", W).attr("height", H2).attr("role", "img").attr("aria-label", "porcentaje de páginas retenidas por año");
+  s2.append("g").attr("transform", `translate(${m2.l},0)`).call(d3.axisLeft(y2).ticks(4).tickSize(-(xr[1] - m2.l)).tickFormat(v => v + "%")).call(g => g.select(".domain").remove()).call(g => g.selectAll(".tick line").attr("stroke-opacity", 0.7));
+  s2.append("g").attr("transform", `translate(0,${H2 - m2.b})`).call(d3.axisBottom(x2).tickSizeOuter(0));
+  const ok = ret.filter(r => r.pct != null);
+  s2.append("path").datum(ok).attr("fill", "none").attr("stroke", "var(--color-accent)").attr("stroke-width", 2).attr("d", d3.line(r => x2(r.a), r => y2(r.pct)));
+  s2.append("g").selectAll("circle").data(ok).join("circle").attr("cx", r => x2(r.a)).attr("cy", r => y2(r.pct)).attr("r", 4).attr("fill", r => r.chica ? "var(--color-sheet)" : "var(--color-accent)").attr("stroke", r => r.chica ? "var(--color-accent)" : "var(--color-sheet)").attr("stroke-width", r => r.chica ? 1.5 : 2);
+  s2.append("g").selectAll("rect").data(ok).join("rect").attr("x", r => x2(r.a) - x2.step() / 2).attr("width", x2.step()).attr("y", m2.t).attr("height", H2 - m2.b - m2.t).attr("fill", "transparent")
+    .on("mousemove", (ev, r) => tip(ev, `<strong>${r.a}</strong>, ${r.pct.toLocaleString("es-AR", {maximumFractionDigits: 1})}%<br>${nf(r.r)} de ${nf(r.p)} páginas retenidas${r.chica ? " (base chica)" : ""}${r.porG.length ? "<br>" + r.porG.map(([g, v]) => `${dot(g)}${esc(g)}: ${nf(v)}`).join("<br>") : ""}`))
+    .on("mouseleave", ev => tip(ev));
+  box2.replaceChildren(s2.node());
+
+  /* tabla por año */
+  const porAnio = ANIOS.map(a => [a, ...series.map(g => d3.sum(sel.filter(d => d.anio === a && grupo(d.agencia) === g), medida))]);
+  $("#t-tabla").innerHTML = `<table><thead><tr><th>Año</th>${series.map(g => `<th>${esc(g)}</th>`).join("")}<th>Total</th><th>% pág. retenidas</th></tr></thead><tbody>`
+    + porAnio.map((r, i) => `<tr>${r.map((v, j) => `<td>${j ? nf(v) : v}</td>`).join("")}<td>${nf(d3.sum(r.slice(1)))}</td><td>${ret[i].pct == null ? "" : ret[i].pct.toFixed(1) + "%" + ` de ${nf(ret[i].p)} p.` + (ret[i].chica ? " (base chica)" : "")}</td></tr>`).join("")
+    + `<tr><td>sin fecha</td>${series.map(g => `<td>${nf(sinF[g])}</td>`).join("")}<td>${nf(totSin)}</td><td></td></tr></tbody></table>`;
+}
+
+/* ---- retratos ---- */
+let RT = null;
+const PERFILES = ["Militares", "Civiles del gobierno", "Políticos", "Sindicalistas", "Organizaciones armadas", "Iglesia", "Derechos humanos", "Prensa, cultura e intelectuales", "EE.UU.", "Otros países"];
+const cargarRetratos = () => RT ??= fetch("datos/retratos.json").then(r => { if (!r.ok) throw new Error("retratos.json " + r.status); return r.json(); }).catch(e => { RT = null; $("#r-perfiles").innerHTML = `<p class="error">No se pudieron cargar los retratos (${esc(e.message)}).</p>`; throw e; }).then(j => { j.by = Object.fromEntries(j.figuras.map(f => [f.id, f])); return j; });
+const enlaceBusq = (q, t) => "#buscar?" + new URLSearchParams(Object.assign({q}, t ? {t} : {}));
+function miniSerie(f, w = 186, h = 30) {
+  const v = ANIOS.map(a => f.anios[a] || 0), mx = Math.max(1, ...v), bw = w / v.length;
+  return `<svg width="${w}" height="${h}" role="img" aria-label="documentos por año 1974-1985">${v.map((n, i) => `<rect x="${i * bw + 1}" width="${bw - 2}" y="${h - Math.max(n ? 1.5 : 0, h * n / mx)}" height="${Math.max(n ? 1.5 : 0, h * n / mx)}" fill="var(--seq)"><title>${ANIOS[i]}: ${n}</title></rect>`).join("")}
+    <line x1="0" x2="${w}" y1="${h - 0.5}" y2="${h - 0.5}" stroke="var(--color-rule-2)" stroke-width="1"/></svg>`;
+}
+function barraGrupos(f, w = 186) {
+  const tot = d3.sum(Object.values(f.grupos)); let x = 0;
+  return `<svg width="${w}" height="7" role="img" aria-label="reparto por agencia">${GRUPOS.filter(g => f.grupos[g]).map(g => { const ww = w * f.grupos[g] / tot, r = `<rect x="${x}" width="${ww}" height="7" fill="${COLOR[g]}"><title>${g}: ${f.grupos[g]}</title></rect>`; x += ww; return r; }).join("")}</svg>`;
+}
+async function retratos() {
+  const R = await cargarRetratos(), min = R.meta.min_docs;
+  const con = R.figuras.filter(f => f.docs >= min), pocos = R.figuras.filter(f => f.docs < min).sort((a, b) => b.docs - a.docs);
+  $("#r-perfiles").innerHTML = `<div class="leyenda">${GRUPOS.map(g => `<span>${dot(g)}${esc(g)}</span>`).join("")}<span>Barras grises: documentos por año, 1974-1985</span></div>` + PERFILES.map(p => {
+    const fs = con.filter(f => f.perfil === p).sort((a, b) => b.docs - a.docs); if (!fs.length) return "";
+    return `<div class="perfil"><h3>${esc(p)}<small>${fs.length} figura${fs.length > 1 ? "s" : ""}</small></h3><div class="tarjetas">${fs.map(f => {
+      const top = Object.entries(f.grupos).slice(0, 2).map(([g, n]) => `${g} ${Math.round(100 * n / f.docs)}%`).join(", ");
+      return `<a class="tarjeta" href="#retrato/${f.id}"><div class="nom">${esc(f.nombre)}</div><div class="n">${nf(f.docs)} documentos${f.origen === "agregada_por_frecuencia" ? ", agregada por frecuencia" : ""}</div>${miniSerie(f)}${barraGrupos(f)}<div class="agr">${esc(top)}</div></a>`; }).join("")}</div></div>`; }).join("");
+  $("#r-pocos").innerHTML = `<h3>Con menos de ${min} documentos</h3><p class="ayuda">Sin tarjeta: con tan pocas menciones no hay base para un retrato. Cada nombre abre la búsqueda en el buscador.</p><ul>${pocos.map(f => `<li><a href="${enlaceBusq(f.busqueda)}">${esc(f.nombre)}</a> <small>${f.docs} doc., ${esc(f.perfil)}</small></li>`).join("")}</ul>`;
+}
+async function retrato(id) {
+  const R = await cargarRetratos(), f = R.by[id], el = $("#retrato");
+  window.scrollTo(0, 0);
+  if (!f) { el.innerHTML = `<a class="volver" href="#retratos">Volver a Retratos</a><p>No existe el retrato ${esc(id)}.</p>`; return; }
+  const N = R.meta.nombres, totG = d3.sum(Object.values(f.grupos));
+  const sinF = f.anios["sin fecha"] || 0, fuera = d3.sum(Object.entries(f.anios).filter(([a]) => a !== "sin fecha" && (+a < 1974 || +a > 1985)), x => x[1]);
+  el.innerHTML = `<a class="volver" href="#retratos">Volver a Retratos</a>
+    <p class="r-meta">${esc(f.perfil)}${f.origen === "agregada_por_frecuencia" ? ", agregada por frecuencia (más de 30 documentos)" : ""}</p><h2>${esc(f.nombre)}</h2>
+    <p class="rt-meta">${nf(f.docs)} documentos, ${nf(f.pags)} páginas, ${nf(f.menc)} menciones${f.firmas ? `, ${nf(f.firmas)} firmas de cable excluidas` : ""}, primera fecha ${esc(f.desde || "sin dato")}, última ${esc(f.hasta || "sin dato")}</p>
+    <p class="ayuda">Alias: ${f.nota ? esc(f.nota) + ". " : ""}Las reglas están en <a href="scripts/figuras.csv">figuras.csv</a>.${f.val ? ` Precisión de los alias en una muestra de ${f.val.n} menciones: ${f.val.ok} correctas, ${f.val.otra} de otra persona, ${f.val.fp} falsos positivos${f.val.humana ? " (revisada a mano)" : " (estimación provisoria, sin revisión humana)"}.` : ""}</p>
+    <div class="rt-acc"><a class="boton" href="${enlaceBusq(f.busqueda)}">Buscar sus documentos en el buscador</a><span class="ayuda">Busca <span class="mono">${esc(f.busqueda)}</span>: el buscador usa texto literal y no las reglas de alias, así que el número puede diferir.</span></div>
+    <div class="rt-grid">
+      <div class="panel" style="grid-column:1/-1"><h3>Documentos por año</h3><p class="sub">Año de la fecha del documento. ${sinF ? nf(sinF) + " sin fecha" : ""}${fuera ? `${sinF ? "; " : ""}${nf(fuera)} fuera de 1974-1985` : ""}${sinF || fuera ? " (no van en el gráfico)." : ""}</p><div class="viz" id="rt-anios"></div></div>
+      <div class="panel"><h3>Agencias</h3><ul>${GRUPOS.filter(g => f.grupos[g]).map(g => `<li style="display:block"><div style="display:flex;justify-content:space-between">${dot(g)}<span style="flex:1">${esc(NOMBRE_G[g] || g)}</span><span class="v">${nf(f.grupos[g])}, ${Math.round(100 * f.grupos[g] / totG)}%</span></div><div class="barh"><i style="width:${100 * f.grupos[g] / totG}%;background:${COLOR[g]}"></i></div></li>`).join("")}</ul></div>
+      <div class="panel"><h3>Temas más frecuentes en sus documentos</h3><p class="sub">Indicadores de términos del buscador (sin el propio nombre). Clic: busca la figura con ese tema.</p><ul>${f.temas.map(([t, n]) => `<li><a href="${enlaceBusq(f.busqueda, t)}">${esc(TERMS[t] || t)}</a><span class="v">${nf(n)} doc., ${Math.round(100 * n / f.docs)}%</span></li>`).join("") || "<li>Ninguno</li>"}</ul>
+        <h3 style="margin-top:var(--space-md)">Aparece más con</h3><ul>${f.co.map(([o, n]) => `<li>${R.by[o]?.docs >= R.meta.min_docs ? `<a href="#retrato/${o}">${esc(N[o])}</a>` : esc(N[o])}<span class="v">${nf(n)} doc. en común</span></li>`).join("") || "<li>Ninguno</li>"}</ul></div>
+      <div class="panel lex"><h3>Palabras distintivas</h3>
+        <p class="aviso-lex">Sustantivos y adjetivos que aparecen cerca de la mención más que en las demás figuras (${esc(f.contraste || "resto del perfil")}). Describen el vocabulario de los documentos. Cada palabra aparece en 3 o más documentos de 2 o más agencias; el número es la fuerza de la asociación (ver <a href="#metodo">Método</a>). Abrí cada palabra para ver un ejemplo.</p>
+        ${(f.lex || []).some(x => !x.sig) ? `<p class="ayuda">Se muestran solo las palabras con z ≥ 1,96; ${(f.lex || []).filter(x => !x.sig).length} de las 15 más altas no llegan al umbral y no se muestran.</p>` : ""}
+        <ol>${(f.lex || []).filter(x => x.sig).map(x => `<li><details><summary><b>${esc(x.w)}</b><span>z ${x.z.toLocaleString("es-AR")}, ${x.n} doc.</span></summary><p class="ej">…${esc(x.ej)}…</p><a class="mono" href="#doc/${x.doc}/${x.pag}">${esc(x.doc)}, p. ${x.pag}</a></details></li>`).join("") || "<li>Sin palabras con suficiente frecuencia.</li>"}</ol></div>
+    </div>
+    <div class="citas"><h3 style="margin-top:var(--space-xl);font-size:var(--text-md)">Citas</h3><p class="ayuda">Cinco menciones elegidas al azar (semilla ${R.meta.semilla}), de agencias distintas cuando las hay. Se descartan las que pueden nombrar a personas privadas. Texto sin corregir.</p>
+      ${f.citas.map(c => `<blockquote>${esc(c.texto)}<cite>${dot(grupo(c.agencia))}${esc(c.agencia)}, ${esc(c.fecha || "sin fecha")}, <a href="#doc/${c.doc}/${c.pag}">${esc(c.doc)}, p. ${c.pag}</a></cite></blockquote>`).join("")}</div>`;
+  // serie por año
+  const box = $("#rt-anios"), W = Math.max(600, box.clientWidth), H = 190, m = {t: 12, r: 8, b: 24, l: 36};
+  const x = d3.scaleBand(ANIOS, [m.l, W - m.r]).paddingInner(0.2), v = ANIOS.map(a => f.anios[a] || 0);
+  const y = d3.scaleLinear([0, d3.max(v) || 1], [H - m.b, m.t]).nice();
+  const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", `documentos por año que mencionan a ${f.nombre}`);
+  svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(d3.format("~d"))).call(g => g.select(".domain").remove()).call(g => g.selectAll(".tick line").attr("stroke-opacity", 0.7));
+  svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0));
+  svg.append("g").selectAll("rect").data(ANIOS).join("rect").attr("x", a => x(a)).attr("width", x.bandwidth()).attr("y", (a, i) => y(v[i])).attr("height", (a, i) => y(0) - y(v[i])).attr("fill", "var(--seq)")
+    .on("mousemove", (ev, a) => tip(ev, `<strong>${a}</strong>, ${nf(f.anios[a] || 0)} documentos`)).on("mouseleave", ev => tip(ev));
+  box.replaceChildren(svg.node());
+}
+
+function metodo() {
+  const ag = d3.rollups(DOCS, v => [d3.sum(v, d => d.paginas), d3.sum(v, d => d.pbaja || 0)], d => d.agencia)
+    .map(([a, [p, b]]) => [a, p, p ? 100 * (p - b) / p : 0]).sort((a, b) => a[2] - b[2]);
+  $("#m-ocr").innerHTML = `<table class="cifras"><thead><tr><th>Agencia</th><th>Páginas</th><th>Sin calidad baja</th></tr></thead><tbody>${ag.map(([a, p, l]) => `<tr><td>${esc(a)}</td><td class="num">${nf(p)}</td><td class="num">${l.toLocaleString("es-AR", {maximumFractionDigits: 1})}%</td></tr>`).join("")}</tbody></table>`;
+}
+function irBuscador(mes) {
+  const p = new URLSearchParams({mes}); if (T.ag) p.set("ag", T.ag); if (T.tema) p.set("t", T.tema);
+  tip(null); location.hash = "#buscar?" + p;
+}
+function aplicarBusqueda(qs) {
+  const p = new URLSearchParams(qs);
+  document.querySelectorAll("#buscador input[type=search], #buscador input[type=number]").forEach(i => i.value = "");
+  document.querySelectorAll("#buscador .filtros select").forEach(s => s.selectedIndex = 0);
+  document.querySelectorAll("#f-terms input").forEach(c => c.checked = c.value === p.get("t"));
+  MES = p.get("mes") || ""; $("#f-ag").value = p.get("ag") || ""; $("#q").value = p.get("q") || "";
+  buscar();
+}
+
+function actual(sel, on) { const e = $(sel); if (on) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); }
+function mostrar(id) {
+  for (const s of ["buscador", "ficha", "tiempo", "retratos", "retrato", "metodo"]) $("#" + s).hidden = s !== id;
+  $(".que").hidden = id !== "buscador";
+  actual("#nav-t", id === "tiempo"); actual("#nav-b", id === "buscador");
+  actual("#nav-r", id === "retratos" || id === "retrato");
+  actual("#nav-m", id === "metodo");
+  tip(null);
+}
+let ultimaBusq = null;
+function ruta() {
+  const h = location.hash, m = h.match(/^#doc\/([^/]+)(?:\/(\d+))?/);
+  if (m) { mostrar("ficha"); ficha(decodeURIComponent(m[1]), m[2]); }
+  else if (h === "#tiempo") { ultimaBusq = null; mostrar("tiempo"); tiempo(); }
+  else if (h === "#metodo") { ultimaBusq = null; mostrar("metodo"); metodo(); window.scrollTo(0, 0); }
+  else if (h === "#retratos") { ultimaBusq = null; mostrar("retratos"); retratos(); }
+  else if (h.startsWith("#retrato/")) { ultimaBusq = null; mostrar("retrato"); retrato(decodeURIComponent(h.slice(9))); }
+  else { mostrar("buscador");
+    if (h.startsWith("#buscar?") && h !== ultimaBusq) { ultimaBusq = h; aplicarBusqueda(h.slice(8)); } }
+}
+
+(async function init() {
+  const t0 = performance.now();
+  try { DOCS = await gz("datos/docs.json.gz"); }
+  catch (e) { $("#contador").textContent = ""; $("#estado").innerHTML = `<span class="error">No se pudieron cargar los datos (${esc(e.message)}). Si abriste el archivo directamente, serví la carpeta con un servidor local.</span>`; return; }
+  DOCS.forEach(d => BYID[d.id] = d);
+  const opts = (sel, vals) => $(sel).insertAdjacentHTML("beforeend", vals.map(v => `<option>${esc(v)}</option>`).join(""));
+  const cnt = k => Object.entries(DOCS.reduce((m, d) => (d[k] && (m[d[k]] = (m[d[k]] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  AGS = cnt("agencia"); $("#f-ag").insertAdjacentHTML("beforeend", GRUPOS.map(g => `<option value="${g}">${esc(NOMBRE_G[g] || g)}</option>`).join("")); opts("#f-tipo", cnt("tipo")); opts("#f-clas", cnt("clasif"));
+  $("#f-terms").insertAdjacentHTML("beforeend", Object.entries(TERMS).map(([k, v]) => `<label><input type="checkbox" value="${k}"> ${v}</label>`).join(""));
+  let tm; const deb = () => { clearTimeout(tm); tm = setTimeout(buscar, 250); };
+  $("#q").addEventListener("input", deb);
+  document.querySelectorAll(".filtros select, .filtros input, #f-terms").forEach(e => e.addEventListener("change", buscar));
+  $("#orden").addEventListener("change", ordenar); $("#mas").addEventListener("click", mas); $("#csv").addEventListener("click", csv);
+  $("#limpiar").addEventListener("click", () => { document.querySelectorAll("#buscador input[type=search], #buscador input[type=number]").forEach(i => i.value = ""); document.querySelectorAll("#buscador select").forEach(s => s.selectedIndex = 0); document.querySelectorAll("#f-terms input").forEach(c => c.checked = false); MES = ""; buscar(); });
+  tiempoInit();
+  window.addEventListener("hashchange", ruta);
+  await buscar(); ruta();
+  window.__cargaMs = Math.round(performance.now() - t0);
+  // el texto se baja cuando alguien entra al buscador, no al abrir la página
+  $("#q").addEventListener("focus", () => AGS.forEach(a => cargar("texto", a)), { once: true });
+})();
+</script>
+</body>
+</html>

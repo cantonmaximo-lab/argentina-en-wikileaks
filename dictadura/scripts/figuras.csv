@@ -1,0 +1,109 @@
+id,nombre,perfil,alias,origen,busqueda,nota
+videla,Jorge Rafael Videla,Militares,\bVidela\b,lista_base,Videla,
+massera,Emilio Eduardo Massera,Militares,\bMasser+a\b,lista_base,Massera,
+agosti,Orlando Ramón Agosti,Militares,\bAgost[il]\b,lista_base,Agosti,
+viola,Roberto Eduardo Viola,Militares,\bRoberto\s+(?:E(?:duardo|\.)?\s+)?Viola\b|\b(?:Gen(?:eral)?|Gral|Lt\.?\s*Gen|Pres(?:ident)?|Presidente|Commander)\.?\s+Viola\b|(?-i:\bVIOLA\b)(?![\-\s]*(?:TION|TED|TING|TOR|TE\b))|\bViola(?:'s)?\s+(?:government|administration|junta|regime)\b,lista_base,"""Roberto Viola""","Viola exige nombre, cargo o mayúsculas (viola = verbo en inglés); se excluye VIOLA- TIONS cortado por guion"
+galtieri,Leopoldo Fortunato Galtieri,Militares,\bGalt[il]er[il]\b,lista_base,Galtieri,
+lambruschini,Armando Lambruschini,Militares,\bLambrusch[il]n[il]\b,lista_base,Lambruschini,
+graffigna,Omar Graffigna,Militares,\bGraff?[il]gna\b,lista_base,Graffigna,
+anaya,Jorge Isaac Anaya,Militares,(?<!Mel[ií]da\s)\b(?:Jorge\s+(?:I(?:saac|\.)\s+)?|Adm(?:iral)?\.?\s+|Almirante\s+)Anaya\b,lista_base,"""Admiral Anaya""","Exige Jorge o grado naval: hay otros Anaya (el general Leandro Anaya, 1975; Mélida Anaya Montes)"
+lami_dozo,Basilio Lami Dozo,Militares,\bLami[\s\-]*Dozo\b,lista_base,"""Lami Dozo""",
+bignone,Reynaldo Bignone,Militares,\bB[il]gnone\b,lista_base,Bignone,
+nicolaides,Cristino Nicolaides,Militares,\bN[il]cola[il]d[ei]s\b,lista_base,Nicolaides,
+harguindeguy,Albano Harguindeguy,Militares,\bHarguindeg[uü][iy]\b,lista_base,Harguindeguy,
+suarez_mason,Carlos Guillermo Suárez Mason,Militares,\bSu[aá]rez[\s\-]+Mason\b,lista_base,"""Suarez Mason""",
+menendez_lb,Luciano Benjamín Menéndez,Militares,\bLuciano\s+(?:B(?:enjam[ií]n|\.)\s+)?Men[eé]ndez\b|(?<!Gov\s)(?<!Gov\.\s)(?<!Governor\s)(?<!Gobernador\s)\b(?:(?:Lt\.?|Lieut(?:enant)?\.?|Teniente)\s+)?(?:Gen(?:eral)?|Gral)\.?\s+Men[eé]ndez\b,lista_base,"""Luciano Menendez""","Luciano, o 'General/Gen./Gral. Menéndez' sin nombre de pila (decisión de Max, 10/12/2026); 'Mario Menéndez' y 'gobernador Menéndez' son Mario B. Menéndez"
+camps,Ramón Camps,Militares,\bRam[oó]n\s+(?:J(?:uan|\.)\s+(?:A(?:lberto|\.)\s+)?)?Camps\b|\b(?:Gen(?:eral)?|Col(?:onel)?|Coronel|Gral)\.?\s+Camps\b,lista_base,"""Ramon Camps""",camps = campos en inglés; exige nombre o grado
+riveros,Santiago Omar Riveros,Militares,\bSantiago\s+(?:O(?:mar|\.)\s+)?Riveros\b|\b(?:Gen(?:eral)?|Gral)\.?\s+Riveros\b,lista_base,Riveros,
+bussi,Antonio Domingo Bussi,Militares,\bBuss[il]\b,lista_base,Bussi,
+diaz_bessone,Ramón Genaro Díaz Bessone,Militares,\bBessone\b,lista_base,Bessone,
+saint_jean,Ibérico Saint-Jean,Militares,\bIb[eé]rico\s+(?:M(?:anuel|\.)\s+)?Saint[\s\-]*Jean\b,lista_base,"""Iberico Saint Jean""","Exige el nombre de pila Ibérico (decisión de Max, 10/12/2026); las menciones de 'Saint Jean' sin nombre de pila no se asignan"
+alfredo_saint_jean,Alfredo Oscar Saint Jean,Militares,\bAlfredo\s+(?:O(?:scar|\.)\s+)?Saint[\s\-]*Jean\b,separada_por_alias,"""Alfredo Saint Jean""","Ministro del Interior (1982-83). Exige el nombre de pila Alfredo; separado de Ibérico Saint Jean (decisión de Max, 10/12/2026)"
+acosta,Jorge Eduardo Acosta (Tigre),Militares,"\bJorge\s+(?:E(?:duardo|\.)\s+)?Acosta\b|\bTigre['""\s]+Acosta\b|\bAcosta\b[^.\n]{0,25}\bTigre\b",lista_base,"""Jorge Acosta""",Acosta exige Jorge o Tigre
+astiz,Alfredo Astiz,Militares,\bAst[il]z\b,lista_base,Astiz,
+gordon,Aníbal Gordon,Militares,\bAn[ií]bal\s+Gordon\b,lista_base,"""Anibal Gordon""",
+guglielminetti,Raúl Guglielminetti,Militares,\bGuglielm[il]nett[il]\b,lista_base,Guglielminetti,
+martinez_de_hoz,José Alfredo Martínez de Hoz,Civiles del gobierno,\b(?:Mart[ií]nez\s+)?de\s+Hoz\b,lista_base,"""Martinez de Hoz""",
+pastor,Carlos Washington Pastor,Civiles del gobierno,\b(?:Carlos\s+(?:W(?:ashington|\.)\s+)?|Washington\s+|(?:Foreign\s+Minister|FonMin|FM|Canciller|Minister|Brig(?:adier)?(?:\s+Gen(?:eral)?)?)\.?\s+)Pastor\b,lista_base,"""Minister Pastor""",Pastor exige nombre o cargo
+camilion,Oscar Camilión,Civiles del gobierno,\bCamil[il][oó]n\b,lista_base,Camilion,
+alemann,Roberto Alemann,Civiles del gobierno,\bRoberto\s+(?:T(?:eodoro|\.)\s+)?Alemann\b|\b(?:Economy\s+Minister|Minister|Ministro)\s+Alemann\b,lista_base,"""Roberto Alemann""",Exige Roberto o cargo: Juan Alemann (secretario de Hacienda) es su hermano
+sigaut,Lorenzo Sigaut,Civiles del gobierno,\bS[il]gaut\b,lista_base,Sigaut,
+montes,Oscar Montes,Civiles del gobierno,\bOscar\s+(?:A(?:ntonio|\.)\s+)?Montes\b|\b(?:Adm(?:iral)?|Vice\s+Adm(?:iral)?|Foreign\s+Minister|FonMin|FM|Canciller)\.?\s+Montes\b,lista_base,"""Minister Montes""",Montes exige nombre o cargo
+klein,Walter Klein,Civiles del gobierno,\b(?:Guillermo\s+)?Walter\s+Klein\b|\bW\.\s*Klein\b|\b(?:Secretary|Secretario|Minister|Undersecretary|Dr\.?)\s+Klein\b,lista_base,"""Walter Klein""",Klein exige nombre o cargo
+isabel_peron,María Estela Martínez de Perón (Isabel),Políticos,"\bIsabel(?:ita)?\s+(?:(?:Mart[ií]nez\s+)?de\s+)?Per[oó]n\b|\bMar[ií]a\s+Estela\s+Mart[ií]nez\b|\bEstela\s+Mart[ií]nez\s+de\s+Per[oó]n\b|\bIsabelita\b|\b(?:Mrs|Senora|Señora|Sra)\.?\s+(?:de\s+)?Per[oó]n\b|\bIsabel\b(?=[^.\n]{0,30}\bPer[oó]n)",lista_base,"""Isabel Peron""",Separada de Juan Perón
+juan_peron,Juan Domingo Perón,Políticos,\bJuan\s+(?:D(?:omingo|\.)\s+)?Per[oó]n\b|\b(?:Gen(?:eral)?|Gral)\.?\s+Per[oó]n\b,lista_base,"""Juan Peron""",Separado de Isabel; 'Perón' solo no se cuenta
+lopez_rega,José López Rega,Políticos,\bL[oó]pez[\s\-]+Rega\b,lista_base,"""Lopez Rega""",
+balbin,Ricardo Balbín,Políticos,\bBalb[ií]n\b,lista_base,Balbin,
+alfonsin,Raúl Alfonsín,Políticos,\bAlfons[ií]n\b,lista_base,Alfonsin,
+luder,Ítalo Argentino Luder,Políticos,\bL[uú]der\b,lista_base,Luder,
+frondizi,Arturo Frondizi,Políticos,(?<!Silvio\s)\bFrondizi\b,lista_base,Frondizi,Excluye a Silvio Frondizi
+alende,Oscar Alende,Políticos,\bAlende\b,lista_base,Alende,
+bittel,Deolindo Bittel,Políticos,\bB[il]ttel\b,lista_base,Bittel,
+illia,Arturo Illia,Políticos,\bIll[il]a\b,lista_base,Illia,
+lorenzo_miguel,Lorenzo Miguel,Sindicalistas,\bLorenzo\s+Miguel\b,lista_base,"""Lorenzo Miguel""",
+ubaldini,Saúl Ubaldini,Sindicalistas,\bUbald[il]n[il]\b,lista_base,Ubaldini,
+herreras,Casildo Herreras,Sindicalistas,\bHerreras\b,lista_base,Herreras,
+triaca,Jorge Triaca,Sindicalistas,\bTr[il]aca\b,lista_base,Triaca,
+firmenich,Mario Firmenich,Organizaciones armadas,\bF[il]rmen[il]ch\b,lista_base,Firmenich,
+santucho,Mario Roberto Santucho,Organizaciones armadas,(?<!Amilcar\s)(?<!Julio\s)(?<!Carlos\s)(?<!Manuela\s)(?<!Oscar\s)(?<!Francisco\s)(?<!Asdrubal\s)\bSantucho\b,lista_base,Santucho,Excluye a otros Santucho con nombre de pila
+perdia,Roberto Perdía,Organizaciones armadas,\bPerd[ií]a\b,lista_base,Perdia,
+vaca_narvaja,Fernando Vaca Narvaja,Organizaciones armadas,\bVaca\s+Narvaja\b,lista_base,"""Vaca Narvaja""",Puede incluir familiares
+galimberti,Rodolfo Galimberti,Organizaciones armadas,\bGal[il]mbert[il]\b,lista_base,Galimberti,
+gorriaran,Enrique Gorriarán Merlo,Organizaciones armadas,\bGorriar[aá]n\b,lista_base,Gorriaran,
+urteaga,Benito Urteaga,Organizaciones armadas,\bUrteaga\b,lista_base,Urteaga,
+primatesta,Raúl Primatesta,Iglesia,\bPr[il]matesta\b,lista_base,Primatesta,
+aramburu_card,Juan Carlos Aramburu (cardenal),Iglesia,\b(?:Cardinal|Cardenal|Archbishop|Arzobispo|Msgr|Monsignor|Mons)\.?\s+(?:Juan\s+Carlos\s+)?Aramburu\b|\bJuan\s+Carlos\s+Aramburu\b,lista_base,"""Cardinal Aramburu""",Exige cargo o nombre: Pedro E. Aramburu es el ex presidente
+tortolo,Adolfo Tortolo,Iglesia,\bT[oó]rtolo\b,lista_base,Tortolo,
+laghi,Pio Laghi,Iglesia,\bLaghi\b,lista_base,Laghi,
+novak,Jorge Novak,Iglesia,\b(?:Bishop|Obispo|Msgr|Monsignor|Mons)\.?\s+(?:Jorge\s+)?Novak\b|\bJorge\s+Novak\b,lista_base,"""Bishop Novak""",
+hesayne,Miguel Hesayne,Iglesia,\bHesayne\b,lista_base,Hesayne,
+de_nevares,Jaime de Nevares,Iglesia,\bNevares\b,lista_base,Nevares,
+angelelli,Enrique Angelelli,Iglesia,\bAngelell[il]\b,lista_base,Angelelli,"Obispo de La Rioja; muerto en 1976, se mantiene por su rol público"
+perez_esquivel,Adolfo Pérez Esquivel,Derechos humanos,\bEsquivel\b,lista_base,Esquivel,
+bonafini,Hebe de Bonafini,Derechos humanos,\bBonaf[il]n[il]\b,lista_base,Bonafini,
+mignone,Emilio Mignone,Derechos humanos,\bM[il]gnone\b,lista_base,Mignone,
+mariani,María Isabel Chorobik de Mariani (Chicha),Derechos humanos,\bChicha\b|\bChorobik\b,lista_base,Chicha,Mariani solo es ambiguo
+carlotto,Estela de Carlotto,Derechos humanos,\bCarlotto\b,lista_base,Carlotto,
+conte,Augusto Conte,Derechos humanos,\bAugusto\s+Conte\b|\bConte\s+Mac\s*Donell\b,lista_base,"""Augusto Conte""",
+timerman,Jacobo Timerman,"Prensa, cultura e intelectuales",(?<!H[eé]ctor\s)\bT[il]merman\b,lista_base,Timerman,
+walsh,Rodolfo Walsh,"Prensa, cultura e intelectuales",\bRodolfo\s+(?:J(?:orge|\.)\s+)?Walsh\b,lista_base,"""Rodolfo Walsh""",Exige Rodolfo
+cox,Robert Cox,"Prensa, cultura e intelectuales",\b(?:Robert|Bob)\s+(?:J\.\s+)?Cox\b,lista_base,"""Robert Cox""",
+conti,Haroldo Conti,"Prensa, cultura e intelectuales",\bHaroldo\s+(?:Pedro\s+)?Conti\b,lista_base,"""Haroldo Conti""",Como escritor
+sabato,Ernesto Sábato,"Prensa, cultura e intelectuales",\bS[aá]bato\b,lista_base,Sabato,
+borges,Jorge Luis Borges,"Prensa, cultura e intelectuales",\bBorges\b,lista_base,Borges,
+mercedes_sosa,Mercedes Sosa,"Prensa, cultura e intelectuales",\bMercedes\s+Sosa\b,lista_base,"""Mercedes Sosa""",
+urondo,Francisco (Paco) Urondo,"Prensa, cultura e intelectuales",\bUrondo\b,lista_base,Francisco,Como escritor
+derian,Patricia Derian,EE.UU.,\bDer[il]an\b,lista_base,Derian,
+castro_emb,Raúl H. Castro (embajador),EE.UU.,\bRa[uú]l\s+(?:H(?:ector)?\.?\s+)?Castro\b(?!\s+Ruz)|\b(?:Ambassador|Amb|Embajador)\.?\s+Castro\b,lista_base,"""Ambassador Castro""",Raúl Castro de Cuba se cuela si aparece sin Ruz
+shlaudeman,Harry Shlaudeman,EE.UU.,\bSc?hlaudeman\b,lista_base,Shlaudeman,
+kissinger,Henry Kissinger,EE.UU.,\bK[il]ss[il]nger\b,lista_base,Kissinger,
+vance,Cyrus Vance,EE.UU.,\bVance\b,lista_base,Vance,
+brzezinski,Zbigniew Brzezinski,EE.UU.,\bBrzez[il]nsk[il]\b,lista_base,Brzezinski,
+tex_harris,F. Allen (Tex) Harris,EE.UU.,\bTex\s+Harris\b|\bAllen\s+Harris\b|\bF\.\s*Allen\s+Harris\b,lista_base,"""Tex Harris""",
+hill,Robert C. Hill (embajador),EE.UU.,\bRobert\s+(?:C\.\s+)?Hill\b|\b(?:Ambassador|Amb|Embajador)\.?\s+Hill\b,lista_base,"""Ambassador Hill""",
+walters,Vernon Walters,EE.UU.,\bVernon\s+(?:A\.\s+)?Walters\b|\b(?:Gen(?:eral)?|Lt\.?\s*Gen|Ambassador|Amb)\.?\s+Walters\b,lista_base,"""Vernon Walters""",
+haig,Alexander Haig,EE.UU.,\bHaig\b,lista_base,Haig,
+carter,Jimmy Carter,EE.UU.,(?<!Hodding\s)\bCarter\b,agregada_por_frecuencia,Carter,Excluye a Hodding Carter (vocero del Departamento de Estado)
+reagan,Ronald Reagan,EE.UU.,\bReagan\b,agregada_por_frecuencia,Reagan,
+bushnell,John Bushnell,EE.UU.,\bBushnell\b,agregada_por_frecuencia,Bushnell,Subsecretario adjunto para América Latina
+bowdler,William Bowdler,EE.UU.,\bBowdler\b,agregada_por_frecuencia,Bowdler,
+goodpaster,Andrew Goodpaster,EE.UU.,\bGoodpaster\b,agregada_por_frecuencia,Goodpaster,"Misión a Buenos Aires, 1980"
+todman,Terence Todman,EE.UU.,\bTodman\b,agregada_por_frecuencia,Todman,
+vaky,Viron Vaky,EE.UU.,\bVaky\b,agregada_por_frecuencia,Vaky,
+christopher,Warren Christopher,EE.UU.,\bWarren\s+(?:M\.\s+)?Christopher\b|\b(?:Deputy\s+Secretary|Secretary)\s+Christopher\b,agregada_por_frecuencia,"""Warren Christopher""",Exige Warren o cargo
+mondale,Walter Mondale,EE.UU.,\bMondale\b,agregada_por_frecuencia,Mondale,
+guzzetti,César Augusto Guzzetti,Militares,\bGuzzett[il]\b,agregada_por_frecuencia,Guzzetti,"Almirante, canciller 1976-77"
+espil,Jorge Aja Espil,Civiles del gobierno,\bEspil\b,agregada_por_frecuencia,Espil,Embajador argentino en Washington
+cavandoli,Carlos Cavándoli,Civiles del gobierno,\bCavandol[il]\b,agregada_por_frecuencia,Cavandoli,Vicecanciller
+allara,Gualter Allara,Militares,\bAllara\b,agregada_por_frecuencia,Allara,"Almirante, vicecanciller"
+lanusse,Alejandro Agustín Lanusse,Militares,\bLanusse\b,agregada_por_frecuencia,Lanusse,Ex presidente de facto (1971-73)
+vaquero,José Antonio Vaquero,Militares,\bVaquero\b,agregada_por_frecuencia,Vaquero,Jefe del Estado Mayor del Ejército
+mario_menendez,Mario Benjamín Menéndez,Militares,\bMario\s+(?:B(?:enjam[ií]n|\.)\s+)?Men[eé]ndez\b|\b(?:Gov(?:ernor)?|Gobernador)\.?\s+(?:(?:Gen(?:eral)?|Gral)\.?\s+)?Men[eé]ndez\b,agregada_por_frecuencia,"""Mario Menendez""",Exige Mario o el cargo de gobernador de Malvinas (1982); 'General Menéndez' sin nombre de pila se asigna a Luciano B. Menéndez
+campora,Héctor J. Cámpora,Políticos,\bC[aá]mpora\b,agregada_por_frecuencia,Campora,
+pinochet,Augusto Pinochet,Otros países,\bPinochet\b,agregada_por_frecuencia,Pinochet,
+stroessner,Alfredo Stroessner,Otros países,\bStroessner\b,agregada_por_frecuencia,Stroessner,
+banzer,Hugo Banzer,Otros países,\bBanzer\b,agregada_por_frecuencia,Banzer,
+figueiredo,João Figueiredo,Otros países,\bFigueiredo\b,agregada_por_frecuencia,Figueiredo,
+thatcher,Margaret Thatcher,Otros países,\bThatcher\b,agregada_por_frecuencia,Thatcher,
+fidel_castro,Fidel Castro,Otros países,\bFidel\b,agregada_por_frecuencia,Fidel,
+juan_pablo_ii,Juan Pablo II,Iglesia,\bJohn\s+Paul\s+II\b|\bPope\s+John\s+Paul\b|\bJuan\s+Pablo\s+II\b,agregada_por_frecuencia,"""John Paul II""",
